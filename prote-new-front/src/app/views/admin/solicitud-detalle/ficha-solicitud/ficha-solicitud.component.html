@@ -1,0 +1,92 @@
+<form id="solicitud-form" #solicitudForm="ngForm" (ngSubmit)="actualizarSolicitud('actualizar')">
+
+  <div id="observaciones" [ngClass]="{ 'observaciones-visible': mostrarObservaciones }">
+    <span tabindex="0" (click)="toggleObservaciones()" (keydown.enter)="toggleObservaciones()" >Observaciones 👁️</span>
+
+    <div *ngIf="mostrarObservaciones" id="mostrar-observaciones"
+      [ngClass]="{ 'observaciones-visible': mostrarInteriorObservaciones }">
+      <ul>
+        <li *ngFor="let observacion of observaciones; let i = index" class="observacion-item">
+          <p> {{ observacion}}</p>
+          <button type="button" class="eliminar" (click)="eliminarObservacion(i)">🗑️</button>
+        </li>
+      </ul>
+      <div *ngIf="mostrarTextarea" class="postit-container">
+        <textarea [(ngModel)]="nuevaObservacion" name="observacion" placeholder="Escribe tu observación..."></textarea>
+      </div>
+      <div class="botones-observaciones">
+        <button type="button" class="añadir" (click)="toggleTextarea()">
+          {{ mostrarTextarea ? 'Guardar' : 'Añadir' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="separador">
+    <div id="solicitud-left">
+      <div class="solicitud-detalle-texto">
+        <h1>Solicitud de adopción</h1>
+        <p>{{solicitud.nombre}} quiere adoptar a {{solicitud.nombreAnimal}}</p>
+        <p>{{solicitud.fechaSolicitud}}</p>
+      </div>
+      <div class="filter-checkbox-container">
+        <label for="entrevista" class="filter-item">
+          <p>¿Ha superado la entrevista?<input id="entrevista" type="checkbox" name="entrevista"
+              [(ngModel)]="entrevista"></p>
+        </label>
+
+        <label for="visita" class="filter-item">
+          <p>¿Ha superado la visita?<input id="visita" type="checkbox" name="visita" [(ngModel)]="visita"></p>
+        </label>
+
+        <label for="contrato" class="filter-item">
+          <p>¿Ha firmado el contrato de adopción?<input id="contrato" type="checkbox" name="contrato"
+              [(ngModel)]="contrato"></p>
+        </label>
+
+      </div>
+    </div>
+
+    <div class="solicitud-detalle-cabecera">
+      <div class="solicitud-estado-cabecera">
+        <p [ngStyle]="{color: getEstadoColor()}">
+          {{ getEstadoClass() }}
+        </p>
+        <img [src]="urlServidorImgs + solicitud.fotoAnimal" alt="Foto de {{ solicitud.nombreAnimal }}">
+      </div>
+
+      <!-- Botones solo visibles si el estado de la solicitud es "Pendiente" -->
+      <div class="botones" *ngIf="solicitud.estadoSolicitud === 'pendiente'">
+        <button type="button" class="aprobar" (mouseover)="mostrarPopover = true"
+          (mousemove)="actualizarPosicion($event)" (mouseleave)="mostrarPopover = false"
+          (click)="aprobarSolicitud('ficha')" [disabled]="aprobarBtnOff">Aprobar</button>
+        <button type="button" class="denegar" (click)="denegarSolicitud('ficha')">Denegar</button>
+        <button class="pendiente-btn">Dejar en pendiente</button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div *ngIf="mostrarPopover" class="popover" [ngStyle]="{'top.px': posicionY, 'left.px': posicionX}">
+  Deben cumplirse todos los requisitos
+</div>
+
+<div class="modal" *ngIf="modalAprobar || modalDenegar">
+  <div class="modal-content">
+    <h4>¿Estás segura de que deseas realizar esta acción?</h4>
+    <p>Estas a punto de <span>{{modalAprobar ? 'aprobar' : 'denegar'}}</span> la solicitud de adopción de
+      <span>{{solicitud.nombre}} {{solicitud.apellidos}}.</span>
+      Recuerda que éste es un proceso irreversible, por lo que una vez llevado a cabo no podrás reabrir o realizar
+      cambios en la solicitud.
+    </p>
+    <p>Al confirmar la <span>{{modalAprobar ? 'aprobación' : 'denegación'}}</span>, el solicitante recibirá un correo
+      informándole de la resolución de su solicitud.</p>
+    <div class="modalbtns">
+      <div class="botones">
+        <button *ngIf="modalAprobar" class="aprobar" (click)="aprobarSolicitud('modal')">Aprobar Solicitud</button>
+        <button *ngIf="modalDenegar" class="denegar" (click)="denegarSolicitud('modal')">Denegar Solicitud</button>
+        <button class="cancelar" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

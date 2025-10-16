@@ -1,0 +1,12 @@
+#solicitud-detalle-main{
+    margin: 0 60px;
+    padding-left: 100px;
+    overflow-x: hidden;
+}
+
+@media screen and (max-width: 620px) {
+    #solicitud-detalle-main{
+        margin: 0 0px;
+        padding-left: 100px;
+    }
+  }

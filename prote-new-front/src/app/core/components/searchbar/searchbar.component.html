@@ -1,0 +1,9 @@
+<div id="barra-busqueda" [ngClass]="{'from-solicitudes': origen === 'solicitudes'}">
+    <input type="text" id="barra-busqueda-input" [(ngModel)]="textoBusqueda"
+        [ngClass]="{'from-solicitudes': origen === 'solicitudes'}" placeholder="Buscar..."
+        (keyup)="lanzarTerminoBusqueda()">
+    <label for="barra-busqueda-input" id="barra-busqueda-btn" tabindex="0" (click)="lanzarTerminoBusqueda()"
+        (keydown.enter)="lanzarTerminoBusqueda()">
+        <img id="lupa-busqueda-btn" src="imgs/lupa.svg" alt="lupa del botón de buscar">
+    </label>
+</div>

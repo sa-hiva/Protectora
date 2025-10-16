@@ -1,0 +1,29 @@
+h2{
+    font-weight: 600;
+    margin-bottom: .6rem;
+}
+
+p{
+    font-size: 16px;
+}
+
+#news-container{
+background-color: #ffffff;
+border-radius: 15px;
+padding: 2em;
+box-shadow: var(--shadow);
+}
+
+.titulo-news{
+
+    font-size: 24px;
+}
+
+
+
+
+@media screen and (max-width: 679px) {
+   h2{
+    margin-top: 2rem;
+   }
+ }

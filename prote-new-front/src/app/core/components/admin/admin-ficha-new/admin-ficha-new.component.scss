@@ -1,0 +1,130 @@
+h1 {
+    margin-bottom: 1rem;
+    font-size: 20px;
+}
+
+#main-ficha-new {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    background-color: var(--secondary-background-color);
+}
+
+/*INICIO ZONA FICHA*/
+
+
+#ficha{
+    width: 600px;
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    font-size: 14px;
+    gap: 1.5rem;
+    box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.1);
+}
+
+
+.form-group input,
+textarea, select {
+    margin: .25em 0;
+    padding: .75em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label{
+    font-weight: 500;
+}
+
+/*Zona Descripcion*/
+.descripcion {
+    grid-column: span 2;
+}
+
+/*Zona botones*/
+.botones {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.cancelar {
+    padding: .5rem 0;
+    font-weight: 500;
+}
+
+.aceptar {
+    padding: .5rem 1rem;
+    background-color: var(--secondary-color);
+    color: var(--background-color);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.exito{
+  display: flex;  
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  
+}
+
+#proceso-terminado{
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    margin: 3rem auto;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  #proceso-terminado h4{
+    font-size: 16px;
+  }
+
+
+  @media screen and (max-width: 800px) {
+
+    #ficha {
+        width: 450px;
+        padding: 1rem;
+    }
+  }
+
+    @media screen and (max-width: 580px) {
+
+    #ficha {
+        width: 100%;
+    }
+  }
+
+     @media screen and (max-width: 380px) {
+
+  #ficha-contenedor{
+  background-color: white;
+}
+
+  #ficha {
+  border-radius: 0;
+  box-shadow: none;
+  height: 100%;
+}
+
+#main-ficha-new{
+  background-color: white;
+}
+
+  }

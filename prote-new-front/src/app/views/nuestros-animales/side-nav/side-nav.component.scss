@@ -1,0 +1,80 @@
+:host {
+    grid-column: 1 / 2;
+}
+
+#filtros {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: fit-content;
+}
+
+/* Cuando los filtros están abiertos: se muestran en pantalla */
+.filtros-open {
+    transform: translateX(0);
+}
+
+/* Cuando están cerrados: se deslizan hacia la izquierda fuera de la pantalla */
+.filtros-closed {
+    transform: translateX(-100%);
+}
+
+/* Estilos para el botón hamburguesa */
+.hamburger-button {
+    background: white;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    position: fixed;
+    top: 5px;
+    right: 5px;
+    z-index: 1000;
+    box-shadow: var(--mini-shadow);
+}
+
+.filter-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: .25rem;
+}
+
+.filter-checkbox-container {
+    font-size: 15px;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    color: #6c6c6c;
+}
+
+.filter-item {
+    margin-bottom: .25rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: #D29160;
+    margin-right: .25rem;
+    transform: scale(0.95);
+}
+
+@media (max-width: 680px) {
+    #filtros {
+        border-radius: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: fit-content;
+        height: 100%;
+        overflow-y: auto;
+        z-index: 999;
+        transition: transform 300ms ease-out;
+    }
+
+}

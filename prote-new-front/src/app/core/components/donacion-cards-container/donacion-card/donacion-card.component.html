@@ -1,0 +1,11 @@
+<button type="button" class="donacion-card" (click)="openUrl()">
+    <img class="logo-donacion" [src]="logo" alt="">
+    <p class="donacion-card-content" [innerHTML]="content"></p>
+    <div class="modal" *ngIf="mensajeCopiado">
+      <div class="modal-content">
+        <h4>{{textoCopiado}}</h4>
+        <img src="/imgs/perro.svg" alt="">
+      </div>
+    </div>
+</button>
+

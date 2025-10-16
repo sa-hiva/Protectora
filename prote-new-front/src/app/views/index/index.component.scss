@@ -1,0 +1,22 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+.container {
+  height: 100vh;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  /* Esto suaviza la transición */
+}
+
+section {
+  height: 100vh;
+  scroll-snap-align: start;
+}
+
+a {
+  text-decoration: none;
+}

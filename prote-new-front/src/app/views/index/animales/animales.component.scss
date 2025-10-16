@@ -1,0 +1,313 @@
+#animales {
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  margin: 7% 5% 0 5%;
+}
+
+.grid-olvidados {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
+  place-items: center;
+  gap: 3.2rem;
+}
+
+.div1 {
+  grid-column: span 2 / span 2;
+}
+
+.div2 {
+  grid-column-start: 3;
+}
+
+.div3 {
+  grid-column: span 2 / span 2;
+  grid-column-start: 2;
+  grid-row-start: 2;
+}
+
+.div4 {
+  grid-column-start: 1;
+  grid-row-start: 2;
+}
+
+.animales-description {
+  background-color: white;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  border-radius: 2rem;
+  transition: all .3s ease;
+}
+
+.animales-description:hover {
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.20);
+  scale: 1.03;
+}
+
+.datos-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 0 6rem 3rem;
+  gap: 1rem;
+}
+
+.datos-container h2 {
+  font-size: 26px;
+}
+
+.datos-container p {
+  width: 80%;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.img-container {
+  overflow: hidden;
+}
+
+img {
+  border-radius: 0 2rem 2rem 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  margin-top: 3rem;
+  display: block;
+}
+
+
+//TARJETA PEQUEÑA
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--background-color);
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: #5E381B;
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.info-card:hover {
+  scale: 1.03;
+}
+
+.scroll-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.adoptar-animales {
+  display: flex;
+  width: max-content;
+  margin-top: 2.5rem;
+  animation: scrollInfinite 30s linear infinite;
+}
+
+.marquee-content {
+  display: flex;
+}
+
+@keyframes scrollInfinite {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.imagen-card {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-left: 2rem;
+}
+
+.info-card h1 {
+  font-size: 80px;
+  text-align: center;
+}
+
+.info-card p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.info-card-text {
+  width: 60%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+// MEDIAS QUERY
+
+@media screen and (max-width: 1600px) {
+
+  #animales p {
+    font-size: 16px;
+  }
+
+  .info-card h1 {
+    font-size: 60px;
+  }
+
+  .datos-container h2 {
+    font-size: 23px;
+  }
+
+  .datos-container {
+    padding: 4rem 0 4rem 3rem;
+    gap: 1rem;
+  }
+
+  .imagen-card {
+    width: 90px;
+    height: 90px;
+    margin-left: 1.8rem;
+  }
+
+}
+
+@media screen and (max-width: 1280px) {
+
+  #animales p {
+    font-size: 16px;
+  }
+
+  .info-card h1 {
+    font-size: 46px;
+  }
+
+  .datos-container h2 {
+    font-size: 20px;
+  }
+
+  .datos-container {
+    padding: 3rem 0 3rem 3rem;
+  }
+
+  .imagen-card {
+    width: 68px;
+    height: 68px;
+    margin-left: 1.5rem;
+  }
+
+  .grid-olvidados {
+    gap: 1.6rem;
+  }
+
+
+}
+
+@media screen and (max-width: 1024px) {
+
+  .grid-olvidados {
+    grid-template-columns: repeat(4,1fr);
+    gap: 2rem;
+  }
+
+  a {
+    margin-top: 1.6rem;
+  }
+
+  #animales p {
+    font-size: 16px;
+  }
+
+  .info-card h1 {
+    font-size: 28px;
+  }
+
+  .datos-container h2 {
+    font-size: 20px;
+
+  }
+
+  .datos-container {
+    padding: 2rem 0 2rem 2rem;
+  }
+
+  .imagen-card {
+    width: 66px;
+    height: 66px;
+    margin-left: 1.2rem;
+  }
+
+
+
+  .div1 {
+    grid-column: span 5;
+  }
+
+  .div2 {
+    grid-row-start: 2;
+    grid-column: 1 / span 2;
+  }
+  
+
+  .div3 {
+    grid-column: span 5;
+    grid-row-start: 3;
+  }
+
+  .div4 {
+    grid-row-start: 2;
+    grid-column: 3 / span 3;
+  }
+
+}
+
+@media screen and (max-width: 679px) {
+
+  #animales {
+    display: grid;
+    place-items: center;
+    justify-content: center;
+    margin: 5% 2% 0 2%;
+  }
+
+  .grid-olvidados {
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  .div1 {
+    grid-column: span 5;
+  }
+
+  .div2 {
+    grid-row-start: 2;
+    grid-column: span 5;
+  }
+
+  .div3 {
+    grid-column: span 5;
+    grid-row-start: 4;
+  }
+
+  .div4 {
+    grid-row-start: 3;
+    grid-column: span 5;
+  }
+
+}
+

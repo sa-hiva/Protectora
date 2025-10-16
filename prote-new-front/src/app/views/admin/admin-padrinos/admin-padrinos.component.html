@@ -1,0 +1,7 @@
+<div id="main-content">
+    <div class="padrinos-header">
+        <h2>Padrinos</h2>
+        <app-searchbar [origen]="'solicitudes'" (busquedaRealizada)="buscar($event)"></app-searchbar>
+      </div>
+      <app-admin-padrinos-cards-container [textoBusqueda]="textoBusqueda"></app-admin-padrinos-cards-container>
+</div>

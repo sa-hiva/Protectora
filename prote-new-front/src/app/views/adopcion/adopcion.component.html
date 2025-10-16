@@ -1,0 +1,50 @@
+<div id="main-adopcion">
+    <app-info-lateral [animalElegido]="animalElegido" [ngClass]="{'esconder-movil':empezarMovil}"></app-info-lateral>
+    <div id="container">
+        <div class="contenido-form" *ngIf="!procesoIniciado && !procesoTerminado && animalElegido" [ngClass]="{'movil-form':empezarMovil}">
+            <app-stepper [currentStep]="currentStep" (currentStepChange)="goToStep($event)"></app-stepper>
+    
+            <form id="formulario" [formGroup]="adopcionForm" (ngSubmit)="onSubmit()" [ngSwitch]="currentStep">
+                <app-form-datos *ngSwitchCase="1" [datosPersonalesForm]="datosPersonalesFormGroup"></app-form-datos>
+                <app-form-vivienda *ngSwitchCase="2" [viviendaForm]="viviendaFormGroup"></app-form-vivienda>
+                <app-form-lifestyle *ngSwitchCase="3" [estiloVidaForm]="estiloVidaFormGroup"></app-form-lifestyle>
+                <app-form-experiencia *ngSwitchCase="4" [experienciaForm]="experienciaFormGroup"></app-form-experiencia>
+
+                <label *ngIf="currentStep == 4" class="checkbox-label">
+                    <input type="checkbox" formControlName="terminos" required>
+                    <span class="checkbox-text">Al continuar, aceptas nuestros <a class="terminos-condiciones" routerLink="/terminos-y-condiciones" target="_blank">términos y
+                                        condiciones</a> y nuestra <a class="terminos-condiciones"  routerLink="/politica-de-privacidad" target="_blank">política de privacidad</a>.</span>
+                </label>
+                <span class="error"
+                    *ngIf="currentStep == 4 &&adopcionForm.controls['terminos'].errors?.['required'] && adopcionForm.controls['terminos'].touched">
+                    Debes aceptar los términos y condiciones para continuar.
+                </span>
+                <div class="botones">
+                    <button type="button" class="cancelar ocultar-en-pc" (click)="goToPrevStep()">Anterior</button>
+                    <button type="button" class="aceptar" *ngIf="currentStep < 4"
+                        (click)="goToNextStep()">Siguiente</button>
+                    <button class="aceptar" *ngIf="currentStep == 4" [ngClass]="{'disabled-btn': adopcionForm.invalid}"
+                        [disabled]="adopcionForm.invalid">Enviar Solicitud</button>
+                </div>
+            </form>
+        </div>
+        <div id="contenido-loader" *ngIf="procesoIniciado">
+            <canvas class="riveLoaderCanvas" #riveCanvasLoader width="400" height="400"></canvas>
+        </div>
+
+        <div id="contenido-confirmacion" *ngIf="procesoTerminado">
+            <canvas class="riveConfirmationCanvas" #riveCanvas width="400" height="400"></canvas>
+            <h4>¡Gracias por tu interés en apoyar a nuestros animales!</h4>
+            <p>Hemos recibido tu solicitud y la estamos procesando. Te enviaremos un correo electrónico en breve con más
+                detalles sobre los siguientes pasos.</p>
+            <div class="botones">
+                <a [routerLink]="['/']" class="aceptar">Volver a inicio</a>
+                <a [routerLink]="['/animales/', animalElegido?.nombre, animalElegido?.id]" class="cancelar">Volver a
+                    {{animalElegido?.nombre}}</a>
+            </div>
+        </div>
+    </div>
+    <a type="button" class="boton-movil" (click)="empezarProcesoMovil()" [ngClass]="{'esconder-movil':empezarMovil}">
+        <button class="empezar" type="button">Empezar proceso</button>
+    </a>
+</div>

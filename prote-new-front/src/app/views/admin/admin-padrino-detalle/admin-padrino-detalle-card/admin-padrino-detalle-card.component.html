@@ -1,0 +1,45 @@
+<div class="card-container" *ngIf="padrino">
+  <div class="card-text">
+    <h4>{{ padrino.alias }}</h4>
+    <p>{{ padrino.nombre }}</p>
+    <p>{{ padrino.apellidos }}</p>
+    <p>{{ padrino.email }}</p>
+  </div>
+  <div class="card-botonera">
+    <button class="historial" (click)="mostrarHistorialPagos()">Ver historial de pagos</button>
+    <button class="eliminar" (click)="abrirModalEliminarPadrino()">Eliminar padrino</button>
+  </div>
+</div>
+
+<div class="modal" *ngIf="abrirHistorialPagos">
+  <div class="modal-content">
+    <h3>Historial de Pagos: {{padrino.nombre}} {{padrino.apellidos}}</h3>
+    <ul class="lista">
+      <li *ngFor="let pago of historialPagos">
+        <h4 class="titulo-historial">{{pago.fechaEvento | date:'dd-MM-yyyy'}}: {{pago.estadoPago}} - Importe:{{pago.importe}}€</h4>
+        <p class="parrafo-historial" *ngIf="pago.suscripcionId" tabindex="0" (click)="copiarTexto(pago.suscripcionId!)" (keydown.enter)="copiarTexto(pago.suscripcionId!)">{{ pago.suscripcionId }}</p>
+        <p class="parrafo-historial" *ngIf="!pago.suscripcionId">Sin id de suscripción asociado</p>
+        <p class="causa-error" *ngIf="pago.causa"> Causa: {{ causasMap[pago.causa] || pago.causa }}</p>
+      </li>
+    </ul>
+    <div class="mensaje-copiado" [ngClass]="mensajeCopiado ? 'visible' : 'invisible'">
+      ID de pago copiado
+    </div>
+    <div class="modalbtns">
+      <div class="botones">
+        <button class="btn-modal cancelar" (click)="cerrarHistorialPagos()">Atrás</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-eliminar" *ngIf="abrirModalEliminar">
+  <div class="modal-content-eliminar">
+    <h3>¿Estás seguro de que quieres eliminar a este padrino?</h3>
+    <p>Esta acción no se puede deshacer.</p>
+    <div class="modalbtns">
+      <button class="btn-modal cancelar" (click)="cancelarEliminacion()">Cancelar</button>
+      <button class="btn-modal eliminar" (click)="confirmarEliminacion()">Eliminar</button>
+    </div>
+  </div>
+</div>

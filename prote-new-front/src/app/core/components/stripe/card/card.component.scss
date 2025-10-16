@@ -1,0 +1,52 @@
+.selector-tarjeta {
+  background-color: #fff;
+  min-height: 200px;
+  width: 100%;
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.visa {
+  color: var(--texto-gris);
+  background-color: lightblue;
+}
+
+.mastercard {
+  background-color: rgb(30, 30, 30);
+  color: #fff;
+}
+
+.card-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-header img {
+  max-height: 40px;
+}
+
+.amex {
+  background-color: #2557D6;
+  color: #fff;
+}
+
+.numero-tarjeta {
+  width: 150px;
+}
+
+.stripe-fields {
+  display: flex;
+  justify-content: space-between;
+}
+
+
+label {
+  font-size: 14px;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  padding-right: 0.5rem;
+}

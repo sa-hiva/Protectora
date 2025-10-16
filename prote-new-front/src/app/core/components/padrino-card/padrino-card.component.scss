@@ -1,0 +1,54 @@
+.padrino-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    box-shadow: 4px 4px 4px #77777744;
+    transition: all .3s ease-in-out;
+    cursor: pointer;
+}
+
+
+.padrino-card:hover {
+    transform: scale(1.03);
+}
+
+.padrino-card-figure {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.padrino-card-figure img {
+        width: 60px;
+        height: 60px;
+        border-radius: 100%;
+        object-fit: cover;
+    }
+
+.padrino-card-content {
+    padding-left: .75em;
+}
+
+.padrino-card-content p {
+    font-size: 12px;
+}
+
+.padrino-name{
+    font-size: 14px;
+    font-weight: 600
+}
+
+.padrino-title{
+    color:purple;
+    margin-top:-3px;
+    margin-bottom: 2px;
+}
+
+.padrino-date{
+    color:#777777;
+    font-weight: 500;
+}

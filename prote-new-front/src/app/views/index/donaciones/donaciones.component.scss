@@ -1,0 +1,49 @@
+#donaciones{
+    margin:  5% 5% 5% 5%;
+}
+
+.donaciones-titulo h3{
+    text-align: center;
+    font-size: 60px;
+    font-family: "Playfair", serif;
+}
+
+.donaciones-content{
+    display: flex;
+    height: 60%;
+    align-items: center;
+}
+
+
+@media(max-width:1600px){
+
+    .donaciones-titulo h3{
+        font-size: 50px;
+    }
+} 
+
+
+@media(max-width:1280px){
+
+    .donaciones-titulo h3{
+        font-size: 48px;
+    }
+} 
+
+
+@media(max-width:1024px){
+
+    .donaciones-titulo h3{
+        font-size: 50px;
+    }
+
+} 
+
+@media(max-width:679px){
+    
+    #donaciones{
+        margin:  10% 2% 20% 2%;
+    }
+    
+    
+}

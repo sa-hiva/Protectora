@@ -1,0 +1,41 @@
+#barra-busqueda {
+    padding: 1rem 1rem 1rem 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 70px;
+    
+}
+
+#barra-busqueda.from-solicitudes{
+    background-color: var(--secondary-background-color);
+    justify-content: flex-end;
+}
+
+#barra-busqueda-input {
+    padding: .75rem;
+    border: none;
+    border-bottom: 1px solid #6a6a6a5d;
+}
+
+#barra-busqueda-input.from-solicitudes{
+    background-color: var(--secondary-background-color);
+}
+
+
+#barra-busqueda-btn{
+    padding: .7rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+#barra-busqueda-btn:hover{
+    transform: scale(1.15);
+    transition: all 0.3s ease-in-out;
+}
+
+#lupa-busqueda-btn {
+    max-width: 20px;
+    object-fit: contain;
+    aspect-ratio: 1/1;
+}

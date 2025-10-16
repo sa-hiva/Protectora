@@ -1,0 +1,11 @@
+<div id="principal">
+    <div class="container-container">
+        <div class="hamburger" *ngIf="padrino && !menuOpen" (click)="toggleMenu()" aria-label="Abrir menú lateral"
+            [attr.aria-expanded]="menuOpen">
+            <span></span><span></span><span></span>
+    </div>
+        <app-menu-lateral *ngIf="padrino" class="menu-lateral" [class.open]="menuOpen"(cambiarTab)="mostrar = $event; toggleMenu()" (closeMenu)="toggleMenu()"></app-menu-lateral>
+        <button class="overlay" *ngIf="padrino" [class.visible]="menuOpen" (click)="toggleMenu()"></button>
+        <app-contenedor-scroll *ngIf="padrino" [mostrar]="mostrar" [padrino]="padrino"></app-contenedor-scroll>
+    </div>
+</div>

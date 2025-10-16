@@ -1,0 +1,17 @@
+.card-container{
+    background-color: white;
+    padding: 1rem 3rem 1rem 1rem;
+    border-radius: 1rem;
+    display: flex;
+    place-items: center;
+    cursor: pointer;
+    transition: all .3s ease;
+    justify-self: stretch;
+    height: 120px;
+    width: 300px;
+}
+
+.card-container:hover{
+    box-shadow: var(--shadow);
+    scale: 1.06;
+}

@@ -1,0 +1,13 @@
+<main *ngIf="animal">
+    <div id="contenido-principal">
+        <section id="detail-section">
+            <app-ficha-animal [animal]="animal"></app-ficha-animal>
+        </section>
+        <section id="news-section">
+            <app-news [animal]="animal"></app-news>
+        </section>
+    </div>
+    <section id="padrinos-container">
+        <app-padrinos [apadrinamientos]="animal.apadrinamientos" [animal]="animal"></app-padrinos>
+    </section>
+</main>

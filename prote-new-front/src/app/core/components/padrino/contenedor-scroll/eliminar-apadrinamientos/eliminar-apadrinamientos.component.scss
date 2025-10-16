@@ -1,0 +1,12 @@
+.apadrinamientos-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+@media screen and (max-width: 680px) {
+    .apadrinamientos-grid{
+        grid-template-columns: 1fr;
+    }
+}

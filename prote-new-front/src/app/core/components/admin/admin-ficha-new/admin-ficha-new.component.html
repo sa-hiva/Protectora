@@ -1,0 +1,94 @@
+<div id="main-ficha-new">
+    <div id="ficha-contenedor" *ngIf="!procesoAddEnd && !procesoEditEnd">
+        <h1 *ngIf="!animalOriginal">Añadir una New</h1>
+        <h1 *ngIf="animalOriginal">Editar una New</h1>
+        <form id="ficha" #fichaNewForm="ngForm" (ngSubmit)="enviarFormulario(fichaNewForm)">
+            
+            <!-- Selección del animal -->
+            <div class="form-group">
+                <label for="animalIdForm">¿Sobre qué animal trata la New?</label>
+                <select id="animalIdForm" name="animalIdForm" [(ngModel)]="animalIdForm" required #animalIdFormRef="ngModel" (blur)="markFormAsTouched()">
+                    <option [value]="null" selected disabled>(Elige uno de nuestros animales)</option>
+                    <option *ngFor="let animal of listaAnimales" [value]="animal.id">
+                        {{animal.nombre}}
+                    </option>
+                </select>
+                <span class="error" *ngIf="animalIdFormRef.errors?.['required'] && animalIdFormRef.touched">
+                    Debes elegir el animal al que corresponde la New.
+                </span>
+            </div>
+
+            <!-- Titular -->
+            <div class="form-group">
+                <label for="titularForm">Titular:</label>
+                <input type="text" id="titularForm" name="titularForm" [(ngModel)]="titularForm" 
+                    placeholder="¡Escribe un titular para la New!" required maxlength="75"
+                    pattern="^(?!\s*$).+" #titularFormRef="ngModel"  (blur)="markFormAsTouched()" />
+                
+                <span class="error" *ngIf="titularFormRef.errors?.['required'] && titularFormRef.touched">
+                    El titular es obligatorio.
+                </span>
+                <span class="error" *ngIf="titularFormRef.errors?.['maxlength'] && titularFormRef.touched">
+                    El titular no debe superar los 75 caracteres.
+                </span>
+                <span class="error" *ngIf="titularFormRef.errors?.['pattern'] && titularFormRef.touched">
+                    El titular no puede estar vacío o contener solo espacios.
+                </span>
+            </div>
+
+            <!-- Fecha -->
+            <div class="form-group">
+                <label for="fechaForm">Fecha del Suceso:</label>
+                <input type="date" id="fechaForm" name="fechaForm" [attr.max]="fechaHoy" [(ngModel)]="fechaForm" required #fechaFormRef="ngModel"  (blur)="markFormAsTouched()" />
+                
+                <span class="error" *ngIf="fechaFormRef.errors?.['required'] && fechaFormRef.touched">
+                    La fecha es obligatoria.
+                </span>
+                <span class="error" *ngIf="fechaFormRef.errors?.['max'] && fechaFormRef.touched">
+                    La fecha no puede ser futura.
+                </span>
+            </div>
+
+            <!-- Descripción -->
+            <div class="descripcion form-group">
+                <label for="descripcionForm">Descripción de lo ocurrido:</label>
+                <textarea id="descripcionForm" name="descripcionForm" [(ngModel)]="descripcionForm" rows="6" 
+                    placeholder="Describe lo ocurrido..." required pattern="^(?!\s*$)[\s\S]+" #descripcionFormRef="ngModel"  (blur)="markFormAsTouched()"></textarea>
+                
+                <span class="error" *ngIf="descripcionFormRef.errors?.['required'] && descripcionFormRef.touched">
+                    No se puede añadir una New vacía.
+                </span>
+                <span class="error" *ngIf="descripcionFormRef.errors?.['pattern'] && descripcionFormRef.touched">
+                    La descripción no puede estar vacía o contener solo espacios.
+                </span>
+            </div>
+
+            <!-- Mensaje de error general -->
+            <span class="error" *ngIf="errorEncontrarAnimal">
+                Se ha producido un error.
+            </span>
+
+            <!-- Botones -->
+             <!-- RIDICULO, lo he tenido que hacer así de momento porque no me deja ponerle ngIf a los botones -->
+            <div *ngIf="!animalOriginal" class="botones">
+                <a [routerLink]="['/admin/dashboard']" class="cancelar">Cancelar</a>
+                <button  class="aceptar" type="submit">Añadir New</button>
+            </div>
+            <div *ngIf="animalOriginal" class="botones">
+                <a [routerLink]="['/admin/dashboard']" class="cancelar">Cancelar</a>
+                <button  class="aceptar" type="submit">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="proceso-terminado" *ngIf="procesoAddEnd || procesoEditEnd">
+        <img src="imgs/tick.png" alt="">
+        <h4>La noticia se ha guardado correctamente</h4>
+        <div class="botones">
+            <a *ngIf="procesoAddEnd" (click) ="resetearPagina()" class="aceptar">Añadir otra New</a>
+            <a *ngIf="procesoEditEnd" (click)="volverANewsDeAnimal()" class="aceptar">Editar otra New de {{animalOriginal?.nombre}}</a>
+            <a [routerLink]="['/admin/dashboard']" class="cancelar">Volver al Panel de Control</a>
+        </div>
+    </div>
+
+</div>

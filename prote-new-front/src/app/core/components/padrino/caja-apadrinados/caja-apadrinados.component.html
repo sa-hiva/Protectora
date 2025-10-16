@@ -1,0 +1,14 @@
+<div class="apadrinados-box">
+    <div class="apadrinados-titulo">
+        <h4>Apadrinados</h4>
+    </div>
+    <div class="apadrinados-coleccion">
+        <div class="slot-container-apadrinados logro-wrapper" *ngFor="let apadrinamiento of apadrinados">
+            <img [src]="urlServidorImgs + apadrinamiento.fotoAnimal" alt="" />
+            <div class="tooltip">{{apadrinamiento.nombreAnimal}}</div>
+        </div>
+        <div class="slot-container-apadrinados" *ngFor="let empty of arraySlotsVacios">
+            <div class="slot"></div>
+        </div>
+    </div>
+</div>

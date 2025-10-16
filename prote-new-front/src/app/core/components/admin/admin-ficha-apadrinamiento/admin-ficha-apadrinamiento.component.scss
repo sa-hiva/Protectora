@@ -1,0 +1,119 @@
+
+.cards{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    box-shadow: var(--mini-shadow);
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.botonera {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.botonera button {
+    font-size: 24px;
+    padding: .3rem;
+    transition: all .2s ease;
+}
+
+.botonera button:hover {
+    box-shadow: var(--mini-shadow);
+}
+
+.bg-blanco {
+    background-color: white;
+    padding: 1rem;
+  }
+  
+.bg-gris {
+    background-color: rgb(194, 194, 194);  /* O puedes usar otro tono de gris, por ejemplo, #f0f0f0 */
+    padding: 1rem;
+  }
+
+.modal {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  position: fixed;
+  top: 0;
+  left: 100px;
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow);
+  width: fit-content;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-color: white;
+  border-radius: 1rem;
+  gap: .6rem;
+  max-height: 600px;
+}
+
+.lista{
+    padding: 2rem;
+    overflow-y: scroll;
+}
+
+.botones{
+    display: flex;
+    margin-top: 1.5rem;
+}
+
+.botones button{
+    padding: .5rem 1rem; 
+    border-radius: 10px;
+    margin-left: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    color: white;
+}
+
+
+.modalbtns{
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+
+.botones button.cancelar{
+  padding: .5rem 0;
+  font-size: 17px;
+    font-weight: 600;
+    color: black;
+    text-decoration: underline;
+    
+}
+
+.denegar{
+    background-color:rgb(202, 52, 52);
+    transition: all 0.3s ease-in-out;
+}
+
+.denegar:hover{
+    background-color: #ae1919;
+}
+
+  .causa-error{
+    padding: 1rem;
+    color:rgb(100, 9, 9);
+    background-color: rgba(202, 45, 45, 0.1);
+}

@@ -1,0 +1,6 @@
+<app-header *ngIf="!isAdmin"></app-header>
+<app-admin-sidenav *ngIf="isAdmin"></app-admin-sidenav>
+<main>
+  <router-outlet></router-outlet>
+</main>
+<app-footer *ngIf="!isAdmin"></app-footer>

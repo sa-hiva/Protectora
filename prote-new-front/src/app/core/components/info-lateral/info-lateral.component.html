@@ -1,0 +1,38 @@
+<section id="informacion-lateral">
+    <div id="seleccion-animal">
+        <h4>Has elegido a:</h4>
+       <app-mini-animal-card [animal]="animalElegido"></app-mini-animal-card>
+    </div>
+
+    <div id="proceso-adopcion" *ngIf="origen === 'adopcion'">
+        <h4>Proceso de adopción</h4>
+        <ul id="pasos-adopcion">
+            <li>1. Lee atentamente el contenido de esta página, selecciona el animal de tu interés y rellena el
+                formulario.</li>
+            <li>2. Los Olvidados se pondrá en contacto contigo en relación a tu solicitud en un plazo de 48 -
+                72 horas.</li>
+            <li>3. La asociación establecerá los requisitos previos necesarios en cada caso para poder llevar a
+                cabo la adopción (entrevista personal, visitas para conocer el hogar, compatibilidad con
+                otras mascotas, etc.). Por favor continúa sólo si estás de acuerdo con estos requisitos.
+            </li>
+            <li>4. Si todo está en orden, se procederá a firmar el contrato de adopción. ¡Enhorabuena!</li>
+           
+        </ul>
+    </div>
+
+    <div id="proceso-apadrinamiento" *ngIf="origen === 'apadrinamiento'">
+        <h4>Proceso de apadrinamiento</h4>
+        <ol id="pasos-apadrinamiento">
+            <li>El apadrinamiento consiste en un compromiso de pago mensual, de la cantidad que tú elijas, que
+                se utiliza para cubrir todos los gastos del animal elegido (visitas veterinarias, piensos,
+                vacunas, etc.).</li>
+            <li>Podrás encontrar el reflejo de tu colaboración en el apartado “Padrinos” de la página del
+                animal. Como reconocimiento por tu acción, ¡te otorgaremos un título!</li>
+            <li>Además de recibir correos con actualizaciones sobre el estado del animal, durante el
+                apadrinamiento tendrás la opción de visitarlo, pasearlo, ¡y más!</li>
+            <li>Los únicos datos que se mostrarán públicamente serán tu alias y tu avatar.</li>
+            <li>El apadrinamiento se cancelará automáticamente en caso de que el animal sea adoptado.</li>
+           
+        </ol>
+    </div>
+</section>

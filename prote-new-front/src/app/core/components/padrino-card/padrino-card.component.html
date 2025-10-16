@@ -1,0 +1,11 @@
+<div class="padrino-card" [ngClass]="finalizado ? 'finalizado' : ''">
+    <div class="padrino-card-figure">
+        <img [src]="urlServidorImgs + padrino.avatar" alt="Avatar del padrino">
+    </div>
+    <div class="padrino-card-content">
+        <h6 class="padrino-name">{{ padrino.alias }}</h6>
+        <p class="padrino-title">{{ padrino.titulo }}</p>
+        <p class="padrino-date" *ngIf="!finalizado"><strong>Cuidando</strong> de {{nombre}} durante {{ tiempoPadrino }}</p>
+        <p class="padrino-date" *ngIf="finalizado"><strong>Cuidó</strong> de {{nombre}} durante {{ tiempoPadrino }}</p>
+    </div>
+</div>

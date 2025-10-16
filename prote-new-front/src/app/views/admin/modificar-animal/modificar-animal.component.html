@@ -1,0 +1,7 @@
+<div id="main-content">
+    <div id="contenido">
+        <app-selector-animal *ngIf="!animalElegido || selectorVisible" [listaAnimales]="listaAnimales" (animalIdSeleccionado)="elegirAnimal($event)"></app-selector-animal>
+        <app-admin-ficha-animal [animal]="animalElegido" *ngIf="fichaVisible && animalElegido" (volverAEditar)="mostrarElemento('ficha')" (volverANews)="mostrarElemento('news')"
+            (formTouched)="markAnimalFormAsTouched($event)"></app-admin-ficha-animal>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+<button class="hamburger-button" *ngIf="isMobile" (click)="toggleFilters()">&#9776;
+    <!-- Ícono de hamburguesa --></button>
+
+<section id="filtros"
+    [ngClass]="{'filtros-mobile': isMobile,'filtros-open': isMobile && showFilters, 'filtros-closed': isMobile && !showFilters}">
+    <app-searchbar (busquedaRealizada)="lanzarBusqueda($event)"></app-searchbar>
+    <h6 class="filter-title">Animales</h6>
+    <div class="filter-checkbox-container">
+        <label for="perro" class="filter-item"><input id="perro" type="checkbox" name="especie" value="Perro"
+                (change)="onFilterChange('especie', 'perro', $event)"
+                [checked]="filtrosActivos.especie.includes('perro')">Perros</label>
+        <label for="gato" class="filter-item"><input id="gato" type="checkbox" name="especie" value="Gato"
+                (change)="onFilterChange('especie', 'gato', $event)"
+                [checked]="filtrosActivos.especie.includes('gato')">Gatos</label>
+    </div>
+
+    <h6 class="filter-title">Sexo</h6>
+    <div class="filter-checkbox-container">
+        <label for="macho" class="filter-item"><input id="macho" type="checkbox" name="sexo" value="Macho"
+                (change)="onFilterChange('sexo', 'macho', $event)"
+                [checked]="filtrosActivos.sexo.includes('macho')">Macho</label>
+        <label for="hembra" class="filter-item"><input id="hembra" type="checkbox" name="sexo" value="Hembra"
+                (change)="onFilterChange('sexo', 'hembra', $event)"
+                [checked]="filtrosActivos.sexo.includes('hembra')">Hembra</label>
+    </div>
+
+    <h6 class="filter-title">Edad</h6>
+    <div class="filter-checkbox-container">
+        <label for="cachorro" class="filter-item"><input id="cachorro" type="checkbox" name="edad" value="Cachorro"
+                (change)="onFilterChange('rangoEdad', 'cachorro', $event)"
+                [checked]="filtrosActivos.rangoEdad.includes('cachorro')">Cachorro</label>
+        <label for="joven" class="filter-item"><input id="joven" type="checkbox" name="edad" value="Joven"
+                (change)="onFilterChange('rangoEdad', 'joven', $event)"
+                [checked]="filtrosActivos.rangoEdad.includes('joven')">Joven</label>
+        <label for="adulto" class="filter-item"><input id="adulto" type="checkbox" name="edad" value="Adulto"
+                (change)="onFilterChange('rangoEdad', 'adulto', $event)"
+                [checked]="filtrosActivos.rangoEdad.includes('adulto')">Adulto</label>
+        <label for="viejito" class="filter-item"><input id="viejito" type="checkbox" name="edad" value="Viejito"
+                (change)="onFilterChange('rangoEdad', 'viejito', $event)"
+                [checked]="filtrosActivos.rangoEdad.includes('viejito')">Viejito</label>
+    </div>
+
+    <h6 class="filter-title">Tamaño</h6>
+    <div class="filter-checkbox-container">
+        <label for="pequeno" class="filter-item"><input id="pequeno" type="checkbox" name="size" value="Pequeño"
+                (change)="onFilterChange('size', 'pequeño', $event)"
+                [checked]="filtrosActivos.size.includes('pequeño')">Pequeño</label>
+        <label for="mediano" class="filter-item"><input id="mediano" type="checkbox" name="size" value="Mediano"
+                (change)="onFilterChange('size', 'mediano', $event)"
+                [checked]="filtrosActivos.size.includes('mediano')">Mediano</label>
+        <label for="grande" class="filter-item"><input id="grande" type="checkbox" name="size" value="Grande"
+                (change)="onFilterChange('size', 'grande', $event)"
+                [checked]="filtrosActivos.size.includes('grande')">Grande</label>
+    </div>
+
+    <h6 class="filter-title">Nivel de Actividad</h6>
+    <div class="filter-checkbox-container">
+        <label for="alta" class="filter-item"><input id="alta" type="checkbox" name="actividad" value="Alta"
+                (change)="onFilterChange('actividad', 'alta', $event)"
+                [checked]="filtrosActivos.actividad.includes('alta')">Alta</label>
+        <label for="moderada" class="filter-item"><input id="moderada" type="checkbox" name="actividad" value="Moderada"
+                (change)="onFilterChange('actividad', 'moderada', $event)"
+                [checked]="filtrosActivos.actividad.includes('moderada')">Moderada</label>
+        <label for="baja" class="filter-item"><input id="baja" type="checkbox" name="actividad" value="aja"
+                (change)="onFilterChange('actividad', 'baja', $event)"
+                [checked]="filtrosActivos.actividad.includes('baja')">Baja</label>
+    </div>
+
+    <h6 class="filter-title">Necesitan</h6>
+    <div class="filter-checkbox-container">
+        <label for="padrinos" class="filter-item"><input id="padrinos" type="checkbox" name="necesidades"
+                value="Padrinos" (change)="onFilterChange('necesidades', 'padrinos', $event)"
+                [checked]="filtrosActivos.necesidades.includes('padrinos')">Padrinos</label>
+        <label for="familia" class="filter-item"><input id="familia" type="checkbox" name="necesidades" value="Familia"
+                (change)="onFilterChange('necesidades', 'familia', $event)"
+                [checked]="filtrosActivos.necesidades.includes('familia')">Una familia</label>
+    </div>
+
+    <h6 class="filter-title">Otros</h6>
+    <div class="filter-checkbox-container">
+        <label for="necesidades-especiales" class="filter-item"><input id="necesidades-especiales" type="checkbox"
+                name="otros" value="NecesidadesEspeciales"
+                (change)="onFilterChange('otros', 'necesidadesEspeciales', $event)"
+                [checked]="filtrosActivos.otros.includes('necesidadesEspeciales')">Necesidades Especiales</label>
+        <label for="licencia" class="filter-item"><input id="licencia" type="checkbox" name="otros" value="Licencia"
+                (change)="onFilterChange('otros', 'licencia', $event)"
+                [checked]="filtrosActivos.otros.includes('licencia')">Licencia</label>
+    </div>
+</section>

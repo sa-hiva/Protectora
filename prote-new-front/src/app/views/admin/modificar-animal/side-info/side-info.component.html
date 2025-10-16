@@ -1,0 +1,35 @@
+<section id="informacion-lateral" *ngIf="listaAnimales.length>0">
+    <div id="seleccion-animal">
+        <label for="selector-animal">
+            <h4>¿Qué animal deseas modificar?</h4>
+        </label>
+        <select id="selector-animal" name="animal" (change)="seleccionarAnimal($event)">
+            <option value="" disabled selected>(Elige uno de nuestros animales)</option>
+            <option *ngFor="let animal of listaAnimales" [value]="animal.id" >{{animal.nombre}}</option>
+        </select>
+       <app-mini-animal-card [animal]="animalElegido"></app-mini-animal-card>
+    </div>
+    <div id="seleccion-modificacion">
+        <h4>¿Qué quieres modificar?</h4>
+        <div class="radio-element"><input type="radio" id="ficha-radio" name="modificar" value="ficha" (change)="checkboxCambiado('ficha', $event)"><label
+                for="ficha-radio">Su ficha</label></div>
+        <div class="radio-element"><input type="radio" id="news" name="modificar" value="news" (change)="checkboxCambiado('news', $event)"><label
+                for="news">Sus news</label></div>
+    </div>
+    <div id="proceso-modificacion">
+        <h4>Cómo editar un animal</h4>
+        <ul id="pasos-modificacion">
+            <li>Elige en el selector de arriba el animal cuyos datos quieres editar: </li>
+            <ul class="subpuntos">
+                <li class="puntuado">Selecciona la ficha si quieres modificar su información básica (sus fotos,
+                    disponibilidad de adopción, de apadrinamiento, esterilización, etc.)</li>
+                <li class="puntuado">Selecciona la opción de las news si necesitas editar una de las news asociadas
+                    al animal.</li>
+            </ul>
+            <li>Si eliges la segunda opción, te aparecerán todas las news del animal para que selecciones la que
+                quieras modificar.
+            </li>
+            <li>Rellena los campos y guarda los cambios.</li>
+        </ul>
+    </div>
+</section>

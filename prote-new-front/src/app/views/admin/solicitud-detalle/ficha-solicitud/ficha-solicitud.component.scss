@@ -1,0 +1,151 @@
+#separador {
+  margin-top: 6.5rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  background-color: white;
+}
+
+p {
+  margin-top: 1rem;
+}
+
+.filter-checkbox-container input[type="checkbox"] {
+  margin-left: .5rem;
+}
+
+.solicitud-detalle-texto :last-child {
+  color: grey;
+  font-size: 14px;
+  margin-top: .5rem;
+}
+
+.solicitud-estado-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pendiente { color: orange; }
+.aprobada { color: green; }
+.denegada { color: red; }
+
+.botones {
+  display: flex;
+  margin-top: 1.5rem;
+}
+
+.botones button {
+  padding: .5rem 1rem;
+  border-radius: 10px;
+  margin-left: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  color: white;
+  transition: all 0.3s ease-in-out;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.aprobar {
+  background-color: #1FDA25;
+}
+
+.aprobar:hover {
+  background-color: #1c9e20;
+}
+
+.denegar {
+  background-color: rgb(202, 52, 52);
+}
+
+.denegar:hover {
+  background-color: #ae1919;
+}
+
+.pendiente-btn {
+  background-color: var(--secondary-color);
+}
+
+.pendiente-btn:hover {
+  background-color: #ce7935;
+}
+
+img {
+  margin-top: 1rem;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.modal {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  position: fixed;
+  top: 0;
+  left: 100px;
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow);
+  width: fit-content;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-color: white;
+  border-radius: 1rem;
+  gap: .6rem;
+  max-width: 500px;
+}
+
+.modalbtns {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.botones button.cancelar {
+  padding: .5rem 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: black;
+  text-decoration: underline;
+}
+
+.popover {
+  position: fixed;
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 940px) {
+  #separador { flex-direction: column; }
+  .solicitud-estado-cabecera { align-items: flex-start; }
+}
+
+@media screen and (max-width: 620px) {
+  .botones {
+    flex-direction: column;
+    gap: .5rem;
+  }
+}

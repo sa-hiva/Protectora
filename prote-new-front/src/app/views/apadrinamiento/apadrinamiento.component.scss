@@ -1,0 +1,135 @@
+#main-apadrinamiento{
+    margin: 3rem 5% 0 5%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1.2fr 4fr;
+    place-items: center;
+}
+
+.container{
+    display: grid;
+    justify-content: center;
+    background-color: #f7f7f7;
+    position: relative;
+}
+
+h2 {
+    margin-top: 1rem;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#formulario{
+    margin-top: 2rem;
+}
+
+.botones{
+  
+    margin-top: 1rem;
+    display: flex;
+    gap: 2rem;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .aceptar{
+    padding: .5rem 1rem;
+    background-color: var(--secondary-color);
+    color: var(--background-color);
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+.aceptar:hover {
+    background-color: var(--accent-color);
+  }
+
+  .cancelar{
+
+    padding: .5rem 0;
+    font-weight: 500;
+  }
+
+
+
+#email{
+    margin-top: .5rem;
+}
+
+.email-form input {
+    margin: .25em 0;
+    padding: .75em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+}
+
+.email-form label{
+   margin-top: 1rem;
+}
+
+.email-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.boton-movil {
+    display: none;
+}
+
+@media screen and (max-width: 1600px) {
+    #main-apadrinamiento{
+        margin-top: 8rem;
+        grid-template-columns: .75fr 2fr;
+    }
+}
+
+@media screen and (max-width: 1280px) {
+    #main-apadrinamiento{
+        height: unset;
+        grid-template-columns: .9fr 2fr;
+        place-items: center;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+
+    #main-apadrinamiento {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        place-items: center;
+    }
+
+    .container {
+        max-width: 800px;
+        display: none;
+    }
+
+    .boton-movil {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        background-color: var(--secondary-color);
+        padding: 1rem;
+        margin-top: 1.5rem;
+        border-radius: 1rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+    }
+
+    .movil{
+        display: none;
+    }
+
+    .container.movil-form{
+        display: block;
+    }
+}
+
+@media screen and (max-width: 680px) {
+    #main-apadrinamiento {
+        margin: 1rem 2% 0 2%;
+    }
+}

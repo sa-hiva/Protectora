@@ -1,0 +1,100 @@
+<div id="datos-padrino" *ngIf="datosPadrinoForm" [formGroup]="datosPadrinoForm" class="contenedor-form">
+    <div class="contenido-form">
+        <h3>Datos de padrino</h3>
+        <div id="apadrinamiento-grid">
+            <div>
+                <div id="avatares">
+                    <h4>Elige un avatar:</h4>
+                    <div id="avatares-grid-container">
+                        <div id="avatares-grid">
+                            <button type="button" class="avatar" *ngFor="let avatar of avatares" (click)="seleccionarAvatar(avatar.src)"
+                                [ngClass]="{'selected': avatar.src === avatarSeleccionado}">
+                                <img [src]="urlServidorImgs + avatar.src" [alt]="avatar.alt">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <span class="error" *ngIf="datosPadrinoForm.controls['avatar']?.errors?.['required'] && datosPadrinoForm.controls['avatar'].touched">
+                    Elige el avatar que se mostrará en tu tarjeta de padrino.
+                </span>
+            </div>
+            <div id="inputs">
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" formControlName="nombre" required maxlength="20">
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['nombre']?.errors?.['required'] && datosPadrinoForm.controls['nombre'].touched">
+                        Este campo es obligatorio.
+                    </span>
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['nombre']?.errors?.['pattern'] && datosPadrinoForm.controls['nombre'].touched">
+                        El nombre no puede ser vacío ni contener solo espacios.
+                    </span>
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['nombre']?.errors?.['maxlength'] && datosPadrinoForm.controls['nombre'].touched">
+                        El nombre no puede tener más de 20 caracteres.
+                    </span>
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['nombre']?.errors?.['pattern'] && datosPadrinoForm.controls['nombre'].touched">
+                        Por favor, introduce un formato de texto válido.
+                    </span>
+                </div>
+                <div class="form-group">
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" formControlName="apellidos" required maxlength="50">
+                    <span class="error" *ngIf="datosPadrinoForm.controls['apellidos']?.errors?.['required']
+                               && datosPadrinoForm.controls['apellidos'].touched">
+                        Este campo es obligatorio.
+                    </span>
+                    <span class="error" *ngIf="datosPadrinoForm.controls['apellidos']?.errors?.['pattern']
+                               && datosPadrinoForm.controls['apellidos'].touched">
+                        Por favor, introduce un formato de texto válido.
+                    </span>
+                    <span class="error" *ngIf="datosPadrinoForm.controls['apellidos']?.errors?.['maxlength']
+                               && datosPadrinoForm.controls['apellidos'].touched">
+                        No puede superar los 50 caracteres.
+                    </span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" formControlName="email" required maxlength="100">
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['email']?.errors?.['required'] && datosPadrinoForm.controls['email'].touched">
+                        Este campo es obligatorio.
+                    </span>
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['email']?.errors?.['email'] && datosPadrinoForm.controls['email'].touched">
+                        Introduce un correo electrónico válido.
+                    </span>
+                    <span class="error"
+                        *ngIf="datosPadrinoForm.controls['email']?.errors?.['maxlength'] && datosPadrinoForm.controls['email'].touched">
+                        El correo no puede superar los 100 caracteres.
+                    </span>
+                    <span class="error" *ngIf="errorEmail">
+                        {{errorEmail}}
+                    </span>
+                </div>
+                    <div class="form-group">
+                        <label for="alias">Alias:</label>
+                        <input type="text" id="alias" formControlName="alias" required maxlength="20"
+                            placeholder="Elige el alias que se mostrará en tu tarjeta de padrino">
+                        <span class="error"
+                            *ngIf="datosPadrinoForm.controls['alias']?.errors?.['required'] && datosPadrinoForm.controls['alias'].touched">
+                            Este campo es obligatorio.
+                        </span>
+                        <span class="error"
+                            *ngIf="datosPadrinoForm.controls['alias']?.errors?.['maxlength'] && datosPadrinoForm.controls['alias'].touched">
+                            El correo no puede superar los 20 caracteres.
+                        </span>
+                        <span class="error" *ngIf="errorAlias">
+                            {{errorAlias}}
+                        </span>
+                    </div>
+            </div>
+        </div>
+        <div class="botones">
+            <button type="button" class="cancelar ocultar-en-pc" (click)="volverAtras()">Anterior</button>
+            <button type="button" class="button-aceptar" (click)="enviarDatosPadrino()">Ir al pago</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+<div id="about" *ngIf="animal">
+    <div class="info-container">
+        <ul class="caracteristicas">
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Raza:</span> {{ animal.raza }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Sexo:</span> {{ animal.sexo }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Edad:</span> {{ animal.edad }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Actividad:</span> {{ animal.actividad }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Esterilizado:</span> {{ animal.esterilizado ? 'Sí' : 'No' }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Necesidades:</span> {{ animal.necesidadesEspeciales ?
+                    animal.necesidadesEspecialesTexto : 'No' }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">Licencia:</span> {{ animal.licencia ? 'Sí' : 'No' }}</li>
+            </div>
+            <div class="li-separator">
+                <li><span class="caracteristica-title">En refugio desde:</span> {{ animal.fechaEntrada |
+                    date:'d/MM/y' }}</li>
+            </div>
+
+        </ul>
+
+        <div class="descripcion">
+            <div class="caracteristica-title">Descripción:</div>
+            <div #descripcionTexto class="descripcion-texto" [class.expandido]="descripcionExpandida">
+                {{ animal.descripcion }}
+            </div>
+            <button class="leer-mas-btn" *ngIf="isSmallScreen" (click)="expandirDescripcion()">
+                {{ descripcionExpandida ? 'Leer menos' : 'Leer más' }}
+            </button>
+        </div>
+
+
+
+    </div>
+
+    <div id="botones-opciones" *ngIf="!animal.fechaAdopcion">
+        <button [ngClass]="{'deshabilitado': !animal.necesitaFamilia}"
+            [routerLink]="['/adopcion', animal.nombre, animal.id]" class="boton boton-adoptar"
+            [disabled]="!animal.necesitaFamilia">Adoptar</button>
+        <a [routerLink]="['/apadrinar', animal.nombre, animal.id]" class="boton boton-apadrinar">Apadrinar</a>
+    </div>
+</div>

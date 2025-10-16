@@ -1,0 +1,52 @@
+<div class="cards">
+  <div class="card">
+    <h5>{{ apadrinamiento.padrino?.nombre || 'Padrino Eliminado' }}</h5>
+    <p>{{ apadrinamiento.padrino?.alias }}</p>
+    <p>{{ apadrinamiento.padrino?.email }}</p>
+    <p>Aportado: {{ apadrinamiento.importe }}€</p>
+    <p>{{ apadrinamiento.suscripcionId }}</p>
+  </div>
+  <div class="botonera">
+
+    <button type="button" title="Historial de pagos del apadrinamiento" (click)="mostrarHistorialPagos()">🕛</button>
+    <button *ngIf="apadrinamiento.padrino && apadrinamiento.estatus !== 'finalizado'" type="button" title="Eliminar apadrinamiento" (click)="abrirModalCancelacion()">❌</button>
+  </div>
+</div>
+
+
+<div class="modal" *ngIf="abrirModal && apadrinamiento.padrino">
+  <div class="modal-content">
+    <h4>¿Estás segura de que deseas realizar esta acción?</h4>
+    <p>Estas a punto de cancelar el apadrinamiento de {{apadrinamiento.padrino.nombre}}
+      {{apadrinamiento.padrino.apellidos}}.
+      Recuerda que éste es un proceso irreversible, por lo que una vez llevado a cabo no podrás deshacerlo. El
+      solicitante recibirá un correo
+      informándole de la resolución.</p>
+    <div class="modalbtns">
+      <div class="botones">
+        <button class="btn-modal cancelar" (click)="cerrarModal()">Atrás</button>
+        <button class="btn-modal denegar"
+          (click)="cancelarApadrinamiento(apadrinamiento.padrino.id, apadrinamiento.suscripcionId)">Cancelar
+          Apadrinamiento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" *ngIf="abrirHistorialPagos">
+  <div class="modal-content">
+    <h4>Historial de Pagos: {{apadrinamiento.suscripcionId}}</h4>
+    <ul class="lista">
+      <li *ngFor="let pago of historialPagos; let even = even" >
+        <p [ngClass]="{'bg-blanco': even, 'bg-gris': !even}">{{pago.fechaEvento | date:'dd-MM-yyyy'}}: {{pago.estadoPago}} - Importe: {{pago.importe}}€</p>
+        <p class="causa-error" *ngIf="pago.causa"> Causa: {{ causasMap[pago.causa] || pago.causa }}</p>
+      </li>
+    </ul>
+
+    <div class="modalbtns">
+      <div class="botones">
+        <button class="btn-modal cancelar" (click)="cerrarHistorialPagos()">Atrás</button>
+      </div>
+    </div>
+  </div>
+</div>

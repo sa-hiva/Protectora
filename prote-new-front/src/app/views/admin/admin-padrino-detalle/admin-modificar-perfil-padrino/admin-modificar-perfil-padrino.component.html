@@ -1,0 +1,48 @@
+<form class="info-padrino" *ngIf="padrino" (ngSubmit)="enviarFormulario(formModificarPerfil)" #formModificarPerfil="ngForm">
+    <h4>Aqui puedes modifiar los datos de un padrino</h4>
+    <div class="form-campos">
+        <div class="form-group">
+            <label for="apellidos">Apellidos:</label>
+            <input id="apellidos" type="text" name="apellidos" placeholder="Apellidos" [(ngModel)]="apellidosForm" #apellidosRef="ngModel" required>
+            <div *ngIf="apellidosRef.invalid && apellidosRef.touched" class="error">
+                Los apellidos son obligatorios.
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="alias">Alias:</label>
+            <input id="alias" type="text" name="alias" placeholder="Alias" [(ngModel)]="aliasForm" #aliasRef="ngModel" required>
+            <div *ngIf="aliasRef.invalid && aliasRef.touched" class="error">
+                El alias es obligatorio.
+            </div>
+            <div class="error" *ngIf="errorAlias && aliasForm !== padrino.alias">
+                {{errorAlias}}
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input id="email" type="email" name="email" placeholder="Email" [(ngModel)]="emailForm" #emailRef="ngModel" required email>
+            <div *ngIf="emailRef.invalid && emailRef.touched" class="error">
+                El email es obligatorio y debe tener formato válido.
+            </div>
+            <div class="error" *ngIf="errorEmail && emailForm !== padrino.email">
+                {{errorEmail}}
+            </div>
+        </div>
+
+
+    </div>
+    <div class="form-group-botonera">
+        <button class="modificar" type="submit">Modificar</button>
+    </div>
+</form>
+
+<!-- Modal de confirmación -->
+<div class="modal-confirmacion" *ngIf="modalConfirmacionVisible">
+    <div class="modal-content-confirmacion">
+      <p>¿Estás seguro de que quieres modificar al padrino?</p>
+      <button (click)="confirmarModificacion()">Sí</button>
+      <button (click)="cancelarModificacion()">No</button>
+    </div>
+  </div>

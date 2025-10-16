@@ -1,0 +1,72 @@
+.container{
+    display: grid;
+    margin-top: 6rem;
+    place-items: center;
+}
+
+.grid-cards{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+    height: 600px;
+}
+
+.pagination-controls{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.pagination-controls button{
+    font-weight: 600;
+    color: var(--secondary-color);
+    transition: scale .3s ease;
+}
+
+.pagination-controls button:hover{
+    color: orange;
+    scale: 1.1;
+}
+
+.pagination-controls span{
+    color: var(--texto-gris);
+}
+
+.empty-card {
+  height: 120px;
+  background-color: #f9f9f9;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (max-width: 1400px) {
+
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+        overflow-y: scroll;
+        padding-right: 1rem;
+    }
+
+}
+
+@media screen and (max-width: 1100px) {
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+        height: unset;
+        width: 100%;
+        place-items: center;
+        overflow-y: unset;
+        padding: 0;
+        gap:1rem;
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .grid-cards {
+        grid-template-columns: 1fr;
+        margin: 0;
+        width: unset;
+        padding: 0;
+    }
+}

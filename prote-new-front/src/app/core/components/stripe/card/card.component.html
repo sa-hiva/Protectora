@@ -1,0 +1,25 @@
+
+                <div>
+                    <div class="selector-tarjeta"
+                        [ngClass]="{'visa': tipoTarjeta === 'visa', 'mastercard': tipoTarjeta === 'mastercard', 'amex': tipoTarjeta === 'amex'}">
+                        <div class="card-header">
+                            <img [src]="iconoTarjeta[tipoTarjeta]" class="card-logo" alt="">
+                        </div>
+                        <div class="numero-tarjeta">
+                            <label for="">Número de tarjeta</label>
+                            <div id="card-element"></div>
+                        </div>
+                        <div class="stripe-fields">
+                            <div>
+                                <label for="">Caducidad</label>
+                                <div id="exp-element"></div>
+                            </div>
+                            <div>
+                                <label for="">CVC</label>
+                                <div id="cvc-element"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <span *ngIf="mensajeErrorStripe" class="error error-stripe">{{ mensajeErrorStripe }}</span>

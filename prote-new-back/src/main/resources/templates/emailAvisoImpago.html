@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Problema con el método de pago</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #e67e22; font-size: 22px; }
+        p { font-size: 14px; line-height: 1.5; }
+        a { color: #e67e22; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer { margin-top: 20px; font-size: 14px; color: #777; }
+        .legal { margin-top: 30px; font-size: 12px; color: #555; background-color: #f1f1f1; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hola {{nombre}}, necesitamos tu ayuda con tu apadrinamiento de <strong>{{animal}}</strong></h1>
+        
+        <p>Queremos informarte de que ha habido un problema con el método de pago registrado para tu apadrinamiento de <strong>{{animal}}</strong>. Por este motivo, no hemos podido procesar el cobro correspondiente.</p>
+        
+        <p>No te preocupes, ya que se realizarán varios intentos para procesar el pago correctamente. Sin embargo, te recomendamos revisar o actualizar tus apadrinamientos asociados a este método de pago, en caso de que los tengas, cuanto antes para evitar la cancelación automática.</p>
+        
+        <p>Si el problema persiste después de <strong>{{maxIntentos}}</strong> intentos o pasados <strong>{{diasLimite}}</strong> días, lamentablemente tendremos que dar por finalizado el apadrinamiento de forma automática.</p>
+        
+        <p>Si tu intención es cancelar el apadrinamiento, puedes hacerlo directamente desde tu <a href="{{enlacePerfil}}">perfil de padrino</a>.</p>
+        
+        <p>Queremos agradecerte sinceramente por todo el apoyo que has brindado hasta ahora. Gracias a tu ayuda, <strong>{{animal}}</strong> ha tenido cubiertas sus necesidades y ha recibido el cariño y cuidados que merece. 💛</p>
+        
+        <p>Si tienes cualquier duda o necesitas asistencia, no dudes en escribirnos a <a href="mailto:losolvidados.protectora@gmail.com">losolvidados.protectora@gmail.com</a> o llamarnos al <strong>600 301 970</strong>.</p>
+        
+        <p class="footer">Con mucho cariño,<br /><strong>El equipo de Los Olvidados</strong></p>
+
+        <!-- Aviso Legal -->
+        <div class="legal">
+            <strong>AVISO LEGAL</strong> - La información contenida en este correo electrónico es para el uso exclusivo de la/s persona/s mencionadas como destinataria/s. 
+            Este correo electrónico y los archivos adjuntos, en su caso, contienen información confidencial y/o protegida legalmente por leyes de propiedad intelectual o por otras leyes. 
+            Este mensaje no constituye ningún compromiso por parte de la persona remitente, salvo que exista expreso pacto en contrario, previo y por escrito entre la persona destinataria y la remitente. 
+            Si usted no es la persona destinataria designada y recibe este mensaje por error, por favor, notifíquelo a la persona remitente con la mayor brevedad posible a la siguiente dirección: 
+            <a href="mailto:losolvidados.protectora@gmail.com">losolvidados.protectora@gmail.com</a> y proceda inmediatamente a su total destrucción. 
+            Así mismo, le informamos de que no debe, directa o indirectamente, usar, distribuir, reproducir, imprimir o copiar, total o parcialmente este mensaje si no es la persona destinataria designada.
+        </div>
+    </div>
+</body>
+</html>

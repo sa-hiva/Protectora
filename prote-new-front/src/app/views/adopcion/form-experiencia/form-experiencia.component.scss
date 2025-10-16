@@ -1,0 +1,170 @@
+/* Estilos generales */
+.form-group input {
+    padding: .75em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.horizontal {
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.form-group.full-width {
+    width: 100%;
+}
+
+.double-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    column-gap: 1rem;
+}
+
+.triple-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 1rem;
+}
+
+/* Zona de radios */
+.pregunta {
+    font-size: 14px;
+    margin: 1.3rem 0;
+}
+
+.pregunta span{
+    font-style: italic;
+    color: #7C7C7C;
+}
+
+.form-group .number {
+    width: 30px;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    padding-bottom: 0;
+    color: #7C7C7C;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+.radio-group {
+    display: flex;
+    gap: 1rem;
+    color: #7C7C7C;
+    margin-bottom: .35em;
+}
+
+/* Ocultar el input radio */
+input[type="radio"] {
+    display: none;
+}
+
+
+
+/* Contenedor personalizado */
+.custom-radio {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    border-radius: .5rem;
+    transition: all 0.3s ease-in-out;
+    width: 88px;
+    aspect-ratio: 1 / 1;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Ícono */
+.custom-radio span {
+    margin: 0;
+    font-size: 25px;
+    text-align: center;
+}
+
+/* Texto debajo */
+.custom-radio p {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Efecto hover */
+.custom-radio:hover {
+    box-shadow: var(--shadow);
+    background-color: white;
+}
+
+/* Estilo cuando está seleccionado */
+input[type="radio"]:checked+.custom-radio {
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    background-color: white;
+}
+
+.radio-sino+span {
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Estilo cuando está seleccionado */
+.radio-sino:checked+span {
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    background-color: white;
+}
+
+/* Efecto hover */
+.radio-sino+span:hover {
+    box-shadow: var(--shadow);
+    background-color: white;
+}
+
+
+/*FIN ZONA RADIOS*/
+
+
+textarea {
+    margin-top: -0.75rem;
+    margin-bottom: .35em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+    padding: 0.75em;
+    font-family: var(--fuente-principal);
+    resize: none;
+}
+
+
+.titulo-seccion{
+    font-variant: small-caps;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+}
+
+.horizontal-text{
+    width: 100%;
+}
+
+@media screen and (max-width: 680px) {
+    
+    .double-display{
+        grid-template-columns: 1fr;
+
+    }
+    .triple-display{
+        grid-template-columns: 1fr;
+    }
+   
+}

@@ -1,0 +1,250 @@
+/* ========================================
+   ESTILOS BASE PARA LA FICHA
+======================================== */
+h1 {
+  margin-bottom: 1rem;
+  font-size: 20px;
+}
+
+#main-ficha {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background-color: var(--secondary-background-color);
+}
+
+#ficha {
+  max-width: 800px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  font-size: 14px;
+  gap: 1.5rem;
+  box-shadow: var(--mini-shadow);
+  background-color: var(--blanco);
+}
+
+/* ========================================
+   TEXTOS Y ETIQUETAS
+======================================== */
+.textos label,
+p,
+.radios p,
+.descripcion label {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* ========================================
+   FORM GRUPOS Y CAMPOS
+======================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+.form-group input,
+textarea {
+  margin: 0.25em 0;
+  padding: 0.75em;
+  border-radius: 7px;
+  border: 1px solid #6a6a6a5d;
+}
+
+/* ========================================
+   ZONA RADIOS
+======================================== */
+.radio-group {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  cursor: pointer;
+  margin-right: 0.25rem;
+}
+
+input[type="radio"]:checked {
+  accent-color: var(--secondary-color);
+}
+
+/* ========================================
+   ZONA FOTOS Y PREVIEW
+======================================== */
+.fotos p {
+  margin-bottom: 1rem;
+}
+
+.boton-subir-fotos,
+.aceptar {
+  padding: 0.5rem 1rem;
+  background-color: var(--secondary-color);
+  color: var(--background-color);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.boton-subir-fotos:hover,
+.aceptar:hover {
+  background-color: var(--accent-color);
+}
+
+/* Previews */
+.preview-nuevas {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  max-height: 180px;
+}
+
+/* Scroll personalizado para previews */
+.preview-nuevas::-webkit-scrollbar {
+  width: 3px;
+}
+.preview-nuevas::-webkit-scrollbar-thumb {
+  background: rgba(106, 106, 106, 0.5);
+  border-radius: 4px;
+}
+.preview-nuevas::-webkit-scrollbar-thumb:hover {
+  background: rgba(106, 106, 106, 0.7);
+}
+
+.preview-container {
+  position: relative;
+  display: inline-block;
+}
+
+img.preview-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 2px solid var(--gris-claro);
+  padding: 5px;
+}
+
+.delete-btn {
+  background-color: transparent;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  border: none;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   ZONA DESCRIPCIÓN
+======================================== */
+.descripcion {
+  grid-column: span 2;
+}
+
+/* ========================================
+   BOTONES GENERALES
+======================================== */
+.botones {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.cancelar {
+  padding: 0.5rem 0;
+  font-weight: 500;
+}
+
+.aceptar {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ========================================
+   PROCESO TERMINADO
+======================================== */
+#proceso-terminado {
+  max-width: 450px;
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+}
+
+#proceso-terminado h4 {
+  font-size: 16px;
+}
+
+/* ========================================
+   MEDIA QUERIES
+======================================== */
+
+/* Hasta 1000px: ajustar columnas de ficha y botones */
+@media screen and (max-width: 1000px) {
+  #ficha {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .botones {
+    grid-column: span 2;
+  }
+}
+
+/* Hasta 680px: una sola columna para ficha y ajustes de textos */
+@media screen and (max-width: 680px) {
+  #ficha {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    text-align: center;
+    width: 100%;
+    margin: 2rem 0 1rem;
+    font-size: 20px;
+  }
+  .botones {
+    grid-column: span 1;
+  }
+  .descripcion {
+    grid-column: span 1;
+  }
+}
+
+/* Hasta 480px: ajustes adicionales de fondo y ficha */
+@media screen and (max-width: 480px) {
+  #ficha {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #main-ficha {
+    height: 100%;
+  }
+}

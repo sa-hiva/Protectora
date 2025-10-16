@@ -1,0 +1,20 @@
+<div id="selector-importe">
+    <label for="monthly-fee">Cuota mensual</label>
+
+    <div class="slider-contenedor">
+        <input type="range" [value]="control.value" (input)="onSliderChange($event)" id="monthly-fee"
+            class="slider full-width" [min]="min" [max]="max" [style.background]="sliderBackground" />
+
+        <div id="contenedor-importe">
+            <div class="cambio">
+                <input #importeInput type="number" [formControl]="control" class="slider-value" [min]="min" [max]="max"
+                    step="1" (keydown)="evitarDecimal($event)" (blur)="corregirValor()"
+                    (input)="ajustarAncho(importeInput)" />€
+            </div>
+
+            <span class="error" *ngIf="control?.hasError('required') && control?.touched">
+                Introduce un importe.
+            </span>
+        </div>
+    </div>
+</div>

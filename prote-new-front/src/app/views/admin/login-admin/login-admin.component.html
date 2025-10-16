@@ -1,0 +1,40 @@
+<div id="principal">
+    <div class="contenedor-form">
+        <div class="contenido-form">
+            <div class="login-text">
+                <h1>Accede al área de administración</h1>
+                <p>Por favor, introduce el email y contraseña asociados a tu cuenta de administración.</p>
+            </div>
+            <div class="email-form">
+                <!-- Se asocia el label al input mediante el atributo for -->
+                <label for="email" class="visually-hidden">Email</label>
+                <input type="email" id="email" name="email" [(ngModel)]="email" required email #emailInput="ngModel"
+                    placeholder="Introduce tu email">
+                <!-- Validación HTML5 de Angular -->
+                <span class="error" *ngIf="emailInput.invalid && emailInput.touched">
+                    Por favor, introduce un email válido.
+                </span>
+
+                <label for="password" class="visually-hidden">Contraseña</label>
+                <input type="password" id="password" name="password" [(ngModel)]="password" required
+                    #passwordInput="ngModel" placeholder="Introduce tu contraseña"
+                    (keyup.enter)="enviarCredencialesLogin()">
+                <span class="error" *ngIf="passwordInput.invalid && passwordInput.touched">
+                    Por favor, introduce una contraseña válida.
+                </span>
+
+                <span class="error" *ngIf="errorLogin">
+                    Ha habido un error al iniciar sesión. Por favor, verifica tus credenciales.
+                </span>
+                <span class="error" *ngIf="emailNoAutorizado">
+                    Credenciales de inicio de sesión no autorizadas o inválidas. Por favor, verifica tu email y
+                    contraseña.
+                </span>
+
+                <button class="aceptar" (click)="enviarCredencialesLogin()" (keyup.enter)="enviarCredencialesLogin()">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

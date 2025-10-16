@@ -1,0 +1,150 @@
+<div id="datos-personales" *ngIf="datosPersonalesForm" [formGroup]="datosPersonalesForm">
+    <div class="double-display">
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" formControlName="nombre" required maxlength="20">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['nombre']?.errors?.['required'] && datosPersonalesForm.controls['nombre'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['nombre']?.errors?.['pattern'] && datosPersonalesForm.controls['nombre'].touched">
+                El nombre no puede ser vacío ni contener solo espacios.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['nombre']?.errors?.['maxlength'] && datosPersonalesForm.controls['nombre'].touched">
+                El nombre no puede tener más de 20 caracteres.
+            </span>
+
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['nombre']?.errors?.['pattern'] && datosPersonalesForm.controls['nombre'].touched">
+                Por favor, introduce un formato de texto válido.
+            </span>
+        </div>
+        <div class="form-group">
+            <label for="apellidos">Apellidos:</label>
+            <input type="text" id="apellidos" formControlName="apellidos" required maxlength="50">
+            <span class="error" *ngIf="datosPersonalesForm.controls['apellidos']?.errors?.['required'] 
+                   && datosPersonalesForm.controls['apellidos'].touched">
+                Este campo es obligatorio.
+            </span>
+
+            <span class="error" *ngIf="datosPersonalesForm.controls['apellidos']?.errors?.['pattern'] 
+                   && datosPersonalesForm.controls['apellidos'].touched">
+                Por favor, introduce un formato de texto válido.
+            </span>
+
+            <span class="error" *ngIf="datosPersonalesForm.controls['apellidos']?.errors?.['maxlength'] 
+                   && datosPersonalesForm.controls['apellidos'].touched">
+                No puede superar los 50 caracteres.
+            </span>
+        </div>
+        <div class="form-group">
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" formControlName="email" required maxlength="100">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['email']?.errors?.['required'] && datosPersonalesForm.controls['email'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['email']?.errors?.['email'] && datosPersonalesForm.controls['email'].touched">
+                Introduce un correo electrónico válido.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['email']?.errors?.['maxlength'] && datosPersonalesForm.controls['email'].touched">
+                El correo no puede superar los 100 caracteres.
+            </span>
+
+        </div>
+        <div class="form-group">
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" formControlName="telefono" required maxlength="9">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['telefono']?.errors?.['required'] && datosPersonalesForm.controls['telefono'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="(datosPersonalesForm.controls['telefono']?.errors?.['minlength'] || datosPersonalesForm.controls['telefono']?.errors?.['maxlength']) && datosPersonalesForm.controls['telefono'].touched">
+                El número debe tener exactamente 9 dígitos.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['telefono']?.errors?.['pattern'] && datosPersonalesForm.controls['telefono'].touched">
+                Solo se permiten números de 9 dígitos.
+            </span>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="direccion">Dirección Completa:</label>
+        <input type="text" id="direccion" formControlName="direccion" required maxlength="100">
+        <span class="error" *ngIf="datosPersonalesForm.controls['direccion']?.errors?.['required'] 
+               && datosPersonalesForm.controls['direccion'].touched">
+            Este campo es obligatorio.
+        </span>
+
+        <span class="error" *ngIf="datosPersonalesForm.controls['direccion']?.errors?.['pattern'] 
+               && datosPersonalesForm.controls['direccion'].touched">
+            Por favor, introduce un formato de texto válido.
+        </span>
+
+        <span class="error" *ngIf="datosPersonalesForm.controls['direccion']?.errors?.['maxlength'] 
+               && datosPersonalesForm.controls['direccion'].touched">
+            No puede superar los 100 caracteres.
+        </span>
+    </div>
+    <div class="triple-display ">
+        <div class="form-group">
+            <label for="localidad">Localidad:</label>
+            <input type="text" id="localidad" formControlName="localidad" required maxlength="50">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['localidad']?.errors?.['required'] && datosPersonalesForm.controls['localidad'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['localidad']?.errors?.['pattern'] && datosPersonalesForm.controls['localidad'].touched">
+                Por favor, introduce un formato de texto válido.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['localidad']?.errors?.['maxlength'] && datosPersonalesForm.controls['localidad'].touched">
+                La localidad no puede superar los 50 caracteres.
+            </span>
+
+        </div>
+        <div class="form-group">
+            <label for="codigoPostal">Código postal:</label>
+            <input type="text" id="codigoPostal" formControlName="codigoPostal" required maxlength="5">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['codigoPostal']?.errors?.['required'] && datosPersonalesForm.controls['codigoPostal'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['codigoPostal']?.errors?.['pattern'] && datosPersonalesForm.controls['codigoPostal'].touched">
+                El código postal debe ser un número de 5 dígitos.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['codigoPostal']?.errors?.['minlength'] && datosPersonalesForm.controls['codigoPostal'].touched">
+                El código postal debe tener exactamente 5 dígitos.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['codigoPostal']?.errors?.['maxlength'] && datosPersonalesForm.controls['codigoPostal'].touched">
+                El código postal debe tener exactamente 5 dígitos.
+            </span>
+        </div>
+        <div class="form-group">
+            <label for="provincia">Provincia:</label>
+            <input type="text" id="provincia" formControlName="provincia" required maxlength="50">
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['provincia']?.errors?.['required'] && datosPersonalesForm.controls['provincia'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['provincia']?.errors?.['pattern'] && datosPersonalesForm.controls['provincia'].touched">
+                Por favor, introduce un formato de texto válido.
+            </span>
+            <span class="error"
+                *ngIf="datosPersonalesForm.controls['provincia']?.errors?.['maxlength'] && datosPersonalesForm.controls['provincia'].touched">
+                La provincia no puede superar los 50 caracteres.
+            </span>
+
+        </div>
+    </div>
+</div>

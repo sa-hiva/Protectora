@@ -1,0 +1,8 @@
+<a (click)="goToApadrinamientos(animal)" class="card-container">
+  <img [src]="urlServidorImgs + animal.fotoPrincipal.src" [alt]="animal.nombre" />
+  <div class="card-text">
+    <h4>{{ animal.nombre }}</h4>
+    <p>Padrinos activos: {{ padrinosTotales() }}</p>
+    <p>Total al mes: {{ dineroTotal() }} €</p>
+  </div>
+</a>

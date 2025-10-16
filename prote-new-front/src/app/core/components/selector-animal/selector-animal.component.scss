@@ -1,0 +1,111 @@
+#main-ficha {
+    height: 100vh;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    padding-right: 3rem;
+}
+
+.container {
+    display: grid;
+    margin-top: 6rem;
+    place-items: center;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    height: 600px;
+}
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.pagination-controls button {
+    font-weight: 600;
+    color: var(--secondary-color);
+    transition: scale .3s ease;
+}
+
+.pagination-controls button:hover {
+    scale: 1.1;
+}
+
+.pagination-controls span {
+    color: var(--texto-gris);
+}
+
+.empty-card {
+    height: 120px;
+    background-color: #f9f9f9;
+    border-radius: 1rem;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+@media screen and (max-width: 1200px) {
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+        overflow-y: scroll;
+        padding-right: 1rem;
+    }
+
+    #ficha {
+        margin: auto;
+        width: 90%;
+    }
+
+    #main-ficha::-webkit-scrollbar, .grid-cards::-webkit-scrollbar {
+        width: 3px;
+        /* Más delgada para que no sea invasiva */
+    }
+
+    #main-ficha::-webkit-scrollbar-thumb, .grid-cards::-webkit-scrollbar-thumb {
+        background: rgba(106, 106, 106, 0.5);
+        /* Gris con opacidad */
+        border-radius: 4px;
+        /* Bordes redondeados para suavidad */
+    }
+
+    #main-ficha::-webkit-scrollbar-thumb:hover, .grid-cards::-webkit-scrollbar-thumb:hover {
+        background: rgba(106, 106, 106, 0.7);
+        /* Un poco más visible al pasar el mouse */
+    }
+
+}
+
+@media screen and (max-width: 1000px) {
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+         height: unset;
+        width: 100%;
+        gap: 1rem;
+        overflow-y: unset;
+    }
+
+    #main-ficha {
+        width: 90%;
+        margin: 2rem auto auto auto;
+        padding-right: 0;
+        place-items: unset;
+    }
+
+
+}
+
+@media screen and (max-width: 640px) {
+
+
+    .grid-cards {
+        grid-template-columns: repeat(1, 1fr);
+        height: unset;
+    }
+
+    #main-ficha {
+        width: 80%;
+    }
+}

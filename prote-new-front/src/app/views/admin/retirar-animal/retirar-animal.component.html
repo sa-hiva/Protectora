@@ -1,0 +1,20 @@
+<div id="contenido-seleccion">
+    <!-- Selector de animal -->
+    <app-selector-animal 
+      (animalIdSeleccionado)="elegirAnimalPorId($event)"
+      [listaAnimales]="listaAnimales">
+    </app-selector-animal>
+  
+    <!-- Modal de confirmación para eliminar animal -->
+    <div id="borrarModalContainer" *ngIf="showConfirmModal">
+      <div id="borrarModal">
+        <h4>¿Estás seguro de que quieres retirar a este animal?</h4>
+        <p>Esta acción es irreversible</p>
+        <div class="botones">
+          <button (click)="eliminarAnimal()" class="aceptar">Retirar</button>
+          <button (click)="cancelarEliminarAnimal()" class="cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,29 @@
+<div id="main-ficha">
+
+  <div id="ficha">
+    <h2 class="titulo-ficha">Selecciona un animal:</h2>
+
+    <div class="grid-cards">
+      <!-- Array de índices para rellenar hasta cardsPerPage -->
+      <ng-container *ngFor="let i of getIndexArray()">
+        <!-- Si existe animal en esa posición, lo mostramos -->
+        <ng-container *ngIf="paginatedAnimales[i]; else emptyCard">
+          <app-admin-animal-card [animal]="paginatedAnimales[i]" pagina="adopcion" tabindex="0"
+            (click)="seleccionarAnimal(paginatedAnimales[i].id)"
+            (keydown.enter)="seleccionarAnimal(paginatedAnimales[i].id)">
+          </app-admin-animal-card>
+        </ng-container>
+        <!-- Si no hay animal, renderizamos hueco vacío -->
+        <ng-template #emptyCard>
+          <div class="empty-card"></div>
+        </ng-template>
+      </ng-container>
+    </div>
+
+    <div class="pagination-controls">
+      <button (click)="previousPage()" [disabled]="currentPage === 1">Anterior</button>
+      <span>Página {{ currentPage }} de {{ totalPages }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">Siguiente</button>
+    </div>
+  </div>
+</div>

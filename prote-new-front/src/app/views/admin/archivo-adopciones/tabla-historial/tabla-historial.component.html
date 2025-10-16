@@ -1,0 +1,28 @@
+
+<div id="tabla-historial">
+    <h2>Historial de Adopciones</h2>
+    <div class="tabla-responsive">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Nº Solicitud</th>
+                    <th>Adoptante</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Fecha Resolución</th>
+                    <th>Animal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let archivo of archivoAdoptados">
+                    <td>{{archivo.numeroSolicitud}}</td>
+                    <td>{{archivo.nombre}} {{archivo.apellidos}}</td>
+                    <td>{{archivo.email}}</td>
+                    <td>{{archivo.telefono}}</td>
+                    <td>{{archivo.fechaResolucion}}</td>
+                    <td>{{archivo.nombreAnimal}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

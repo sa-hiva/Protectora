@@ -1,0 +1,101 @@
+/*Panel admin*/
+#panel-admin{
+    margin-left: 100px;
+    background-color:var(--secondary-background-color);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 100vh;
+    padding: 4rem;
+    gap: 4rem;
+}
+
+.admin-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffff;
+    color:#353535;
+    border-radius: 20px;
+    padding: 3rem 1rem;
+   box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: ease-in-out .3s;
+}
+
+
+.admin-card:hover{
+    transform: scale(1.05);
+}
+
+.admin-card-img{
+    height: 40px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.admin-card-title{
+    font-size: 16px;
+}
+
+.admin-card-descripcion{
+    font-size: 14px;
+    margin-top: 1rem;
+    color:#858484;
+    text-align: center;
+}
+
+@media screen and (max-width: 1000px) {
+#panel-admin{
+overflow-y: scroll;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+   #panel-admin::-webkit-scrollbar {
+        width: 3px;
+        /* Más delgada para que no sea invasiva */
+    }
+
+    #panel-admin::-webkit-scrollbar-thumb{
+        background: rgba(106, 106, 106, 0.5);
+        /* Gris con opacidad */
+        border-radius: 4px;
+        /* Bordes redondeados para suavidad */
+    }
+
+    #panel-admin::-webkit-scrollbar-thumb:hover{
+        background: rgba(106, 106, 106, 0.7);
+        /* Un poco más visible al pasar el mouse */
+    }
+}
+
+@media screen and (max-width: 800px) {
+#panel-admin{
+    padding: 2rem;
+    gap: 1rem;
+}
+}
+
+@media screen and (max-width: 700px) {
+#panel-admin{
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.admin-card{
+    padding: 1rem 0.5rem;
+    text-align: center;
+}
+
+.admin-card-img{
+    height: unset;
+}
+}
+
+@media screen and (max-width: 450px) {
+
+
+#panel-admin{
+    grid-template-columns: repeat(1, 1fr);
+}
+
+}

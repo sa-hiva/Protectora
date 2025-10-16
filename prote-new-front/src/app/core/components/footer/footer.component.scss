@@ -1,0 +1,117 @@
+footer {
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 0 3rem 0;
+}
+
+.footer-margin {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 5%;
+}
+
+.footer-position {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.colocar {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.colocar a {
+    margin-top: .2rem;
+    color: var(--texto-gris);
+    transition: all .3s ease;
+}
+
+.colocar p {
+    margin-top: .2rem;
+    color: var(--texto-gris);
+    transition: all .3s ease;
+}
+
+.colocar a:hover,
+.colocar p:hover {
+    color: var(--primary-color);
+}
+
+.copy {
+    width: 100%;
+    text-align: left;
+    border-top: 1px solid grey;
+    margin-top: 2rem;
+    color: var(--texto-gris);
+}
+
+.politicas {
+    margin-top: .5rem;
+}
+
+.politicas a {
+    color: var(--texto-gris);
+}
+
+.politicas a:hover {
+    color: var(--primary-color);
+}
+
+.politicas a:last-child {
+    margin-left: 1rem;
+}
+
+@media(max-width:1024px) {
+    .footer-position {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .informacion {
+        grid-column: span 2;
+    }
+
+    .colocar {
+        margin-top: 1rem;
+    }
+
+    footer {
+        display: flex;
+        flex-direction: column;
+        padding: 3rem 0 4rem 0;
+    }
+
+
+}
+
+
+@media(max-width:679px) {
+
+    footer {
+        padding: 2rem 0 4rem 0;
+    }
+
+    .footer-margin {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0 2%;
+    }
+    
+
+    .footer-position {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .informacion {
+        grid-column: span 2;
+    }
+
+    .colocar {
+        margin-top: 1rem;
+    }
+
+}

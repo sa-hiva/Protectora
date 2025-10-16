@@ -1,0 +1,21 @@
+<div *ngIf="animal; else notFound" id="selection-card" [ngClass]="{'adopcion': pagina === 'adopcion'}">
+    <div id="container-foto">
+        <img [src]="animal.fotoPrincipal.src.startsWith('imgs/') ? urlServidorImgs +animal.fotoPrincipal.src : animal.fotoPrincipal.src" alt="Foto de {{animal.nombre}}">
+    </div>
+    <div id="selection-card-descripcion">
+        <h6>{{animal.nombre}}</h6>
+        <p>{{animal.sexo}}</p>
+        <p>{{animal.edad | titlecase}}</p>
+    </div>
+</div>
+
+<ng-template #notFound>
+    <div id="selection-card">
+        <div id="container-foto">
+            <img src="/imgs/huella-interrogante.png" alt="Foto no encontrada">
+        </div>
+        <div id="selection-card-descripcion">
+            <p>Selecciona un animal</p>
+        </div>
+    </div>
+</ng-template>

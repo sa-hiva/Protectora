@@ -1,0 +1,355 @@
+/* =====================================================
+   OBSERVACIONES
+==================================================== */
+#observaciones {
+  position: fixed;
+  flex-direction: column;
+  top: 0;
+  margin-top: 1.5rem;
+  max-width: 200px;
+  max-height: 60px;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--blanco);
+  z-index: 30;
+  transition: all 0.3s ease-in-out;
+}
+#observaciones.observaciones-visible {
+  max-width: 350px;
+  max-height: 100%;
+}
+#mostrar-observaciones {
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+#mostrar-observaciones.observaciones-visible {
+  opacity: 1;
+}
+.botones-observaciones {
+  margin-top: 1rem;
+}
+.añadir {
+  background-color: var(--secondary-color);
+}
+.añadir:hover {
+  background-color: #a65c1f;
+}
+.postit-container {
+  margin: 10px 0;
+}
+textarea {
+  width: 300px;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  resize: none;
+}
+ul {
+  margin-top: 1rem;
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+ul p {
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+.observacion-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  max-width: 300px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.eliminar {
+  display: flex;
+  place-self: center;
+  color: var(--blanco);
+  border: none;
+  height: fit-content;
+  padding: 0.8rem;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 0.9em;
+  margin-left: 1rem;
+}
+.eliminar:hover {
+  box-shadow: var(--shadow);
+}
+
+/* =====================================================
+   ESTILOS BASE Y CONTENEDOR PRINCIPAL
+==================================================== */
+#main-content {
+  display: grid;
+  height: 100vh;
+  margin-left: 100px;
+  padding: 2rem;
+  place-items: center;
+  background-color: var(--secondary-background-color);
+}
+
+/* =====================================================
+   GRID DE DETALLE Y TARJETAS
+==================================================== */
+.apadrinamientos-detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.card-container {
+  margin-top: 1rem;
+  background-color: var(--blanco);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+}
+.card-container img {
+  height: 80px;
+  width: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.card-text {
+  margin-left: 1rem;
+}
+
+/* =====================================================
+   ESTADÍSTICAS Y GRÁFICAS
+==================================================== */
+.estadisticas-container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-top: 1rem;
+  border-radius: 2rem;
+  gap: 1rem;
+}
+.grafica-container {
+  background-color: var(--blanco);
+  padding: 4.5rem 2.6rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+h2, h4 {
+  text-align: center;
+}
+h4 {
+  font-size: 14px;
+  color: var(--texto-gris);
+}
+
+/* BAR (DINERO) */
+.barcontainer,
+.barcontainer2 {
+  position: relative;
+  transform: translateY(-50%);
+  top: 45%;
+  width: 100px;
+  height: 340px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(94, 94, 94, 0.2);
+}
+.bar {
+  background: linear-gradient(180deg, #edd148 50.48%, #FF9B2A 100%);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--porcentaje, 0%);
+  border-radius: 1rem 1rem 0 0;
+  animation: grow 1.5s ease-out forwards;
+  transform-origin: bottom;
+}
+.barcontainer2 {
+  box-shadow: inset 0 0 10px rgba(94, 94, 94, 0.3);
+}
+.bar2 {
+  background: linear-gradient(180deg, #b945bb 50.48%, #2f3ab9 100%);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--porcentaje, 0%);
+  border-radius: 1rem 1rem 0 0;
+  animation: grow 1.5s ease-out forwards;
+  transform-origin: bottom;
+}
+
+/* =====================================================
+   SOLICITUDES
+==================================================== */
+.solicitud-container {
+  padding: 1rem;
+  background-color: rgb(184, 184, 184);
+  border-radius: 1rem;
+  min-height: 690px;
+  margin-top: 1rem;
+}
+.activos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =====================================================
+   COPY MAIL Y BOTONERA
+==================================================== */
+.copy-mail {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  padding: 0.3rem 1rem;
+  border-radius: 1rem;
+  color: var(--texto-gris);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.copy-mail:hover {
+  transform: scale(1.05);
+  box-shadow: var(--mini-shadow);
+}
+.copy-feedback {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1rem;
+  background-color: var(--blanco);
+  box-shadow: var(--mini-shadow);
+  border-radius: 1rem;
+  font-weight: bold;
+  animation: fadeInOut 3s forwards;
+}
+.copy-feedback img {
+  margin-left: 0.3rem;
+  width: 40px;
+  height: 40px;
+}
+
+/* CARDS Y BOTONERA */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  background-color: var(--blanco);
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: var(--mini-shadow);
+}
+.card p {
+  font-size: 14px;
+}
+.botonera {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.botonera button {
+  font-size: 24px;
+  padding: 0.3rem;
+  transition: all 0.2s ease;
+}
+.botonera button:hover {
+  box-shadow: var(--mini-shadow);
+}
+
+/* =====================================================
+   MEDIA QUERIES
+==================================================== */
+@media screen and (max-width: 1400px) {
+  #main-content {
+    margin-left: 100px;
+  }
+  .apadrinamientos-detalle-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .info-animal {
+    grid-column: 1 / -1;
+  }
+  .estadisticas-container {
+    width: 100%;
+    gap: 1rem;
+    margin-top: 1rem;
+    border-radius: 2rem;
+  }
+  .grafica-container {
+    flex: 1;
+    padding: 4.5rem 2.6rem;
+  }
+  /* Barras horizontales */
+  .barcontainer,
+  .barcontainer2 {
+    display: flex;
+    flex-grow: 1;
+    width: 100%;
+    height: 40px;
+    transform: none;
+    top: auto;
+    margin: 1rem 0;
+  }
+  .bar {
+    height: 100%;
+    width: var(--porcentaje, 0%);
+    background: linear-gradient(180deg, #edd148 50.48%, #FF9B2A 100%);
+    bottom: auto;
+    left: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+    transform-origin: left;
+    animation: grow-h 1.5s ease-out forwards;
+  }
+  .bar2 {
+    height: 100%;
+    width: var(--porcentaje, 0%);
+    background: linear-gradient(180deg, #b945bb 50.48%, #2f3ab9 100%);
+    bottom: auto;
+    left: 0;
+    border-radius: 0.5rem 0 0 0.5rem;
+    transform-origin: left;
+    animation: grow-h 1.5s ease-out forwards;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #main-content {
+    padding: 1rem;
+  }
+  .apadrinamientos-detalle-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.5rem;
+  }
+  .card-container img {
+    height: 60px;
+    width: 60px;
+  }
+  .card-text {
+    margin: 0;
+    margin-top: 0.5rem;
+  }
+  .grafica-container {
+    padding: 2rem 1rem;
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  /* Puedes ubicar ajustes adicionales específicos aquí si es necesario */
+}
+
+/* =====================================================
+   FIN DEL CSS OPTIMIZADO
+==================================================== */

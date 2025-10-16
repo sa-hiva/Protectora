@@ -1,0 +1,52 @@
+#informacion-lateral {
+    padding: 2rem 2rem;
+    border-radius: 1rem;
+    background-color: #e9e2db;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+}
+
+/*ELEGIR ANIMAL*/
+
+#seleccion-animal h4 {
+    margin-top: .5rem;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/*FIN ELEGIR ANIMAL*/
+
+/*COMIENZO PASOS MODIFICAR ANIMAL*/
+#proceso-adopcion, #proceso-apadrinamiento {
+    font-size: 16px;
+    padding: 1rem 1.5rem 1rem 0;
+}
+
+#proceso-adopcion h4, #proceso-apadrinamiento h4 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#proceso-adopcion li, #proceso-apadrinamiento li {
+    margin: 13px 0;
+}
+
+@media screen and (max-width: 1100px) {
+    #informacion-lateral {
+    padding: 3rem;
+    }
+
+    #proceso-adopcion, #proceso-apadrinamiento {
+        font-size: 16px;
+        margin-top: 1rem;
+    }
+    #proceso-adopcion h4, #proceso-apadrinamiento h4 {
+
+        font-size: 18px;
+        font-weight: 600;
+    }
+    
+    
+}

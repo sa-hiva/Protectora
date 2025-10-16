@@ -1,0 +1,5 @@
+<app-resumen-datos-padrino [padrino]="padrino"></app-resumen-datos-padrino>
+
+<div class="apadrinamientos-grid">
+    <app-apadrinamiento-card *ngFor="let apadrinamiento of apadrinamientos" [apadrinamiento]="apadrinamiento" [accion]="'editar'"></app-apadrinamiento-card>
+</div>

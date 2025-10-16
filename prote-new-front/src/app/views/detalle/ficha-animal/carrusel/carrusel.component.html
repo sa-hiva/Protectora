@@ -1,0 +1,17 @@
+<div class="slider-container">
+    <div class="slider">
+        <div class="slide" *ngFor="let foto of fotos; let i = index" [ngClass]="{ 'active': i === currentSlide}">
+            <img [src]="urlServidorImgs + foto.src" [alt]="foto.alt" (click)="openModal()"  (keydown.enter)="openModal()" tabindex="0">
+        </div>
+        <!-- Flechas -->
+        <button class="arrow prev" (click)="changeSlide(-1)">&lt;</button>
+        <button class="arrow next" (click)="changeSlide(1)">&gt;</button>
+        <!-- Indicadores -->
+        <div class="indicators">
+            <span data-slide="0" class="dot" *ngFor="let foto of fotos; let i = index" [ngClass]="{ 'active': i === currentSlide}"></span>
+        </div>
+    </div>
+</div>
+
+<app-carrusel-modal [isOpen]="isModalOpen" [currentSlide]="currentSlide" [fotos]="fotos"
+(slideChanged)="adjustSlide($event)" (onClose)="onModalClose()"></app-carrusel-modal>

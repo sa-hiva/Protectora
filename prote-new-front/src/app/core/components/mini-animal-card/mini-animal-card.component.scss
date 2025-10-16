@@ -1,0 +1,47 @@
+#selection-card {
+    background-color: #C7BAB0;
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    width: 90%;
+}
+
+#container-foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container-foto img {
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+
+
+#selection-card-descripcion {
+    padding-left: 1rem;
+}
+
+#selection-card-descripcion h6 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#selection-card-descripcion p {
+    font-size: 12px;
+}
+
+#selection-card.adopcion{
+    background-color: #FDFDFD;
+    box-shadow: var(--mini-shadow);
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+#selection-card.adopcion:hover{
+    transform: scale(1.05);
+}

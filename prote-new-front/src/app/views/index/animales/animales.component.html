@@ -1,0 +1,117 @@
+<section id="animales">
+    <div class="grid-olvidados">
+
+        <div class="animales-description div1">
+
+            <div class="datos-container">
+                <h2>Perros</h2>
+                <p>Estos animales buscan un hogar lleno de cariño tras haber pasado por
+                    situaciones difíciles. Al adoptar, ofreces a un perro la oportunidad de
+                    formar parte de tu familia, brindándole seguridad y afecto.
+                    Si no puedes adoptar, el apadrinamiento es otra opción.
+                    A través de él, ayudas a cubrir sus necesidades mientras
+                    sigue en la protectora.</p>
+                <a routerLink="/nuestros-animales" [queryParams]="{ especie: 'perro' }" routerLinkActive="active"
+                    main-button>Ver perretes</a>
+            </div>
+
+            <div img-container>
+                <img src="/imgs/samoyed.png" alt="">
+            </div>
+        </div>
+
+        <button type="button" class="info-card div2" (click)="navigateToAnimals()">
+            <div class="info-card-text">
+                <h1>Adopta</h1>
+                <p>
+                    Adoptar es dar una nueva oportunidad. Conoce a los animales que buscan hogar y encuentra a tu
+                    compañero ideal.
+                </p>
+            </div>
+            <div class="scroll-container">
+                <div class="adoptar-animales">
+                    <!-- Primera copia -->
+                    <div class="marquee-content">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                    </div>
+                    <!-- Duplicado exacto -->
+                    <div class="marquee-content">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                        <img class="imagen-card" src="/imgs/samoyed.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </button>
+
+        <div class="animales-description div3">
+
+            <div class="datos-container">
+                <h2>Gatos</h2>
+                <p>Adoptar uno de ellos significa ofrecerle una vida mejor, lejos del abandono o las calles. Estos
+                    felinos pueden ser compañeros leales y afectuosos. Si no tienes la posibilidad de adoptarlos, otra
+                    manera de ayudar es apadrinándolos. Con el apadrinamiento, contribuyes a que el gato reciba
+                    alimento, atención médica y cuidados hasta que encuentre una familia definitiva.</p>
+                <a routerLink="/nuestros-animales" [queryParams]="{ especie: 'gato' }" routerLinkActive="active"
+                    main-button>Ver Gatetes</a>
+            </div>
+
+            <div img-container>
+                <img src="/imgs/samoyed.png" alt="foto de gato">
+            </div>
+        </div>
+
+        <button type="button" class="info-card div4" (click)="navigateToAnimals()">
+            <div class="info-card-text">
+                <h1>Apadrina</h1>
+                <p>
+                    Forma parte de nuestra comunidad, consigue información exclusiva de tus apadrinados, colecciona
+                    nuestros logros y usalos para decorar tu perfil.
+                </p>
+            </div>
+            <div class="scroll-container">
+                <div class="adoptar-animales">
+                    <!-- Primera copia -->
+                    <div class="marquee-content">
+                        <img class="imagen-card" src="/imgs/avatares/01.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/02.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/03.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/04.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/05.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/06.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/07.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/08.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/09.png" alt="">
+
+                    </div>
+                    <!-- Duplicado exacto -->
+                    <div class="marquee-content">
+                        <img class="imagen-card" src="/imgs/avatares/01.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/02.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/03.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/04.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/05.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/06.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/07.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/08.png" alt="">
+                        <img class="imagen-card" src="/imgs/avatares/09.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </button>
+    </div>
+</section>

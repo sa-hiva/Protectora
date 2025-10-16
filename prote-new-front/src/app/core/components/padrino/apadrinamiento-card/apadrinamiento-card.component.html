@@ -1,0 +1,30 @@
+<div class="tarjeta-padrino-container" *ngIf="apadrinamiento">
+  <div class="tarjeta-apadrinamiento">
+    <img class="foto-animal" [src]="urlServidorImgs + apadrinamiento.fotoAnimal"
+      [alt]="'foto de ' + apadrinamiento.nombreAnimal">
+    <div class="apadrinamiento-info">
+      <h4>{{apadrinamiento.nombreAnimal}}</h4>
+      <p>{{apadrinamiento.importe}} € al mes</p>
+    </div>
+  </div>
+  <button class="editar" (click)="accion === 'eliminar' ? modalEliminar = true : editarApadrinamiento()">
+    <img class="editar-icon" *ngIf="accion === 'editar'" src="imgs/Editar.png" alt="">
+    <img class="eliminar-icon" *ngIf="accion === 'eliminar'" src="imgs/Eliminar.png" alt="">
+  </button>
+</div>
+
+<button type="button" class="modal" *ngIf="modalEliminar" (click)="cerrarModal()">
+  <button type="button" class="modal-content" (click)="$event.stopPropagation()">
+    <h4>¿Deseas cancerlar tu apadrinamiento de <span class="nombre-animal">{{apadrinamiento.nombreAnimal}}</span>?</h4>
+    <p>
+      Sabemos que es una decisión importante. Esta acción es irreversible, pero si en algún momento deseas volver a
+      colaborar con este animal, podrás iniciar un nuevo proceso de apadrinamiento.
+    </p>
+    <div class="modalbtns">
+      <div class="botones">
+        <button class="denegar" (click)="cancelarApadrinamiento()">Confirmar</button>
+        <button class="cancelar" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </button>
+</button>

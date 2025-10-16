@@ -1,0 +1,4 @@
+<section id="solicitud-detalle-main" *ngIf="solicitud">
+    <app-ficha-solicitud [solicitud]="solicitud" ></app-ficha-solicitud>
+    <app-preguntas-solicitud [solicitud]="solicitud" [solicitudesActivas] = "solicitudesActivas"></app-preguntas-solicitud>
+</section>

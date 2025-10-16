@@ -1,0 +1,66 @@
+
+#main-solicitudes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.solicitud-grid{
+   padding: 0 2rem 2rem 2rem;
+}
+
+.solicitud-grid h1{
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.solicitud-container{
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: rgb(215, 215, 215);
+    position: relative;
+    border-radius: 1rem;
+    overflow-y: scroll;
+}
+.solicitud-container::-webkit-scrollbar {
+    width: 3px;
+    /* Más delgada para que no sea invasiva */
+}
+
+.solicitud-container::-webkit-scrollbar-thumb {
+    background: rgba(106, 106, 106, 0.5);
+    /* Gris con opacidad */
+    border-radius: 4px;
+    /* Bordes redondeados para suavidad */
+}
+
+.solicitud-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(106, 106, 106, 0.7);
+    /* Un poco más visible al pasar el mouse */
+}
+
+.mensaje-vacio{
+    padding: 1.5rem 1rem;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+@media screen and (max-width: 1100px) {
+    #main-solicitudes {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 720px) {
+    #main-solicitudes {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .solicitud-grid{
+        padding: 0;
+     }
+     
+}

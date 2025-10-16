@@ -1,0 +1,14 @@
+<div class="modal-avatares" tabindex="0" (click)="cerrarModal()" (keydown.escape)="cerrarModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()" (keydown.escape)="cerrarModal()">
+        <div class="boton-cerrar">
+            <button type="button" (click)="cerrarModal()">x</button>
+        </div>
+        <div class="avatares-scroll">
+        <div id="avatares-grid">
+            <div class="avatar" *ngFor="let avatar of avatares" (click)="seleccionarAvatar(avatar.src)" (keydown.enter)="seleccionarAvatar(avatar.src)" tabindex="0">
+                <img [src]="urlServidorImgs + avatar.src" [alt]="avatar.alt">
+            </div>
+        </div>
+        </div>
+    </div>
+</div>

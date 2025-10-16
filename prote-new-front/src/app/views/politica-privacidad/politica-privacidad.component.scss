@@ -1,0 +1,44 @@
+#main-privacidad{ 
+ margin-top: 8rem;
+ display: grid;
+ place-items: center;
+}
+
+.terms-container{
+    margin: 2rem 6rem;
+       padding: 3rem;
+    background-color: white;
+    border-radius: 15px;
+}
+
+h2{
+    margin-top: 1.5rem;
+}
+
+ul{
+    margin-left: 1rem;
+}
+
+li, .p-item{
+    margin-top: .5rem;
+}
+
+@media screen and (max-width: 680px) {
+    #main-privacidad {
+        margin: 1rem 2% 0 2%;
+    }
+
+    .terms-container {
+        margin: 2rem;
+    }
+
+    h1{
+        margin-top: 2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .terms-container {
+        margin: 2rem 0;
+    }
+}

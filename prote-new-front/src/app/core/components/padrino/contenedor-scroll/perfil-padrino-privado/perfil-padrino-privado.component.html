@@ -1,0 +1,6 @@
+
+    <app-resumen-datos-padrino [padrino]="padrino"></app-resumen-datos-padrino>
+    <app-caja-logros [titulo]="'Aportacion'" [logros]="logrosAportacion" [tipo]="'aportacion'" (actualizarLogros)="actualizarLogros($event)"></app-caja-logros>
+    <app-caja-logros [titulo]="'Tiempo'" [logros]="logrosTiempo" [tipo]="'tiempo'" (actualizarLogros)="actualizarLogros($event)"></app-caja-logros>
+    <app-caja-logros [titulo]="'Especiales'" [logros]="logrosEspeciales"  [tipo]="'especial'" (actualizarLogros)="actualizarLogros($event)"></app-caja-logros>
+    <app-caja-apadrinados [apadrinamientos]="padrino.apadrinamientos"></app-caja-apadrinados>

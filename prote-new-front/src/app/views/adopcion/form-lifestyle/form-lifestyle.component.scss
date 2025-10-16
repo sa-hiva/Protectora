@@ -1,0 +1,185 @@
+/* ===============================
+   ESTILOS GENERALES
+=============================== */
+fieldset {
+    all: unset;
+  }
+  
+  /* ===============================
+     FORM GROUPS
+  =============================== */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-group.horizontal {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  
+  .form-group.full-width {
+    width: 100%;
+  }
+  
+  .form-group input {
+    padding: 0.75em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+  }
+  
+  /* ===============================
+     DISPLAYS EN GRILLA
+  =============================== */
+  .double-display,
+  .triple-display {
+    display: grid;
+    column-gap: 1rem;
+    align-items: start;
+  }
+  
+  .double-display {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .triple-display {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* ===============================
+     ZONA RADIOS
+  =============================== */
+  .pregunta {
+    font-size: 14px;
+    margin: 1.3rem 0;
+  }
+  
+  .form-group .number {
+    width: 30px;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    padding-bottom: 0;
+    color: #7C7C7C;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .radio-group {
+    display: flex;
+    gap: 1rem;
+    color: #7C7C7C;
+    margin-bottom: 0.35em;
+  }
+  
+  /* Ocultar radio nativo */
+  input[type="radio"] {
+    display: none;
+  }
+  
+  /* ===============================
+     CUSTOM RADIO Y RADIO-SINO
+  =============================== */
+  /* Ambos usan transición, cursor y border-radius */
+  .custom-radio,
+  .radio-sino + span {
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition: box-shadow 0.3s ease-in-out;
+  }
+  
+  /* Custom radio container */
+  .custom-radio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 86px;
+    aspect-ratio: 1 / 1;
+  }
+  
+  /* Ícono y texto */
+  .custom-radio span {
+    margin: 0;
+    font-size: 25px;
+    text-align: center;
+  }
+  .custom-radio p {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+  }
+  
+  /* Hover para custom-radio */
+  .custom-radio:hover {
+    box-shadow: var(--shadow);
+    background-color: var(--blanco);
+  }
+  
+  /* Estado seleccionado para radios */
+  input[type="radio"]:checked + .custom-radio {
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    background-color: var(--blanco);
+  }
+  
+  /* Radio-sino: estilos para el span asociado */
+  .radio-sino + span {
+    padding: 0.5rem 1rem;
+  }
+  
+  .radio-sino:checked + span,
+  .radio-sino + span:hover {
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    background-color: var(--blanco);
+  }
+  
+  /* ===============================
+     NUMBER PICKER
+  =============================== */
+  .number-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+  }
+  
+  .btn:hover {
+    background: #e0e0e0;
+  }
+  
+  /* Ocultar controles nativos del input number */
+  .num-value {
+    width: 40px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    pointer-events: none; /* Evita edición directa */
+  }
+  
+  /* ===============================
+     MEDIA QUERIES
+  =============================== */
+  @media screen and (max-width: 680px) {
+    .double-display,
+    .triple-display {
+      grid-template-columns: 1fr;
+    }
+  }
+  

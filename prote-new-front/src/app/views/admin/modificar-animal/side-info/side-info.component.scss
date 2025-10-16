@@ -1,0 +1,132 @@
+#informacion-lateral {
+    padding-left: 1rem;
+    background-color: #e9e2db;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+}
+
+#informacion-lateral h1 {
+    margin: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/*ELEGIR ANIMAL*/
+
+#seleccion-animal label h4 {
+    margin: 15px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#seleccion-animal select {
+    border: none;
+    border-radius: 2px;
+    padding: 5px;
+    font-size: 11px;
+    width: 85%;
+    color: #7C7C7C;
+}
+
+#selection-card {
+    background-color: #C7BAB0;
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 1rem 1.25rem;
+    width: 85%;
+    display: flex;
+    align-items: center;
+}
+
+#container-foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#container-foto img {
+    width: 60px;
+    height: 60px;
+    border-radius: 100%;
+}
+
+#selection-card-descripcion {
+    padding-left: .75em;
+
+}
+
+#selection-card-descripcion h6 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#selection-card-descripcion p {
+    font-size: 12px;
+}
+
+/*FIN ELEGIR ANIMAL*/
+
+/*COMIENZO RADIOS ELEGIR MODIFICACION*/
+
+#seleccion-modificacion {
+    display: flex;
+    flex-direction: column;
+}
+
+#seleccion-modificacion h4 {
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.radio-element {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-family: var(--fuente-principal);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.radio-element label,
+input {
+    cursor: pointer;
+}
+
+input[type="radio"]:checked {
+    accent-color: var(--secondary-color);
+}
+
+/*FIN RADIOS ELEGIR MODIFICACION*/
+
+/*COMIENZO PASOS MODIFICAR ANIMAL*/
+#proceso-modificacion {
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#proceso-modificacion h4 {
+    font-family: var(--fuente-secundaria);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#pasos-modificacion {
+    padding-left: 0;
+    padding-right: 1.5rem;
+}
+
+#proceso-modificacion li {
+    margin: 13px 0;
+}
+
+ul.subpuntos {
+    padding-left: 1rem;
+    list-style: circle;
+}

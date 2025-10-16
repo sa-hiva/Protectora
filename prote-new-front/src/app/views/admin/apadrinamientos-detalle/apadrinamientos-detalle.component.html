@@ -1,0 +1,83 @@
+<div id="main-content" *ngIf="animal && porcentajesCalculados">
+    <div class="apadrinamientos-detalle-grid">
+        <div class="info-animal">
+            <h3>Apadrinamiento de {{ animal.nombre }}</h3>
+            <div class="info-animal-grid">
+                <div class="card-container">
+                    <img [src]="urlServidorImgs + animal.fotoPrincipal.src" [alt]="animal.nombre" />
+                    <div class="card-text">
+                        <h5>{{ animal.nombre }}</h5>
+                        <p>Padrinos activos: {{ padrinosTotales() }}</p>
+                        <p>Total al mes: {{ dineroTotal() }} €</p>
+                    </div>
+                </div>
+                <div class="estadisticas-container">
+                    <div class="grafica-container">
+                        <h4>Total <br> padrinos</h4>
+                        <h2>{{ porcentajePadrinos | number:'1.0-2' }}%</h2>
+                        <div class="barcontainer2">
+                            <div class="bar2" [style.--porcentaje]="porcentajePadrinos + '%'"></div>
+                        </div>
+                    </div>
+
+                    <div class="grafica-container">
+                        <h4>Total <br> dinero</h4>
+                        <h2>{{ porcentajeDinero | number:'1.0-2' }}%</h2>
+                        <div class="barcontainer">
+                            <!-- Enlaza a la variable CSS --porcentaje en lugar de la propiedad height -->
+                            <div class="bar" [style.--porcentaje]="porcentajeDinero + '%'"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Apadrinamientos Activos -->
+        <div class="solicitudes">
+            <div class="activos-header">
+                <h3>Activos</h3>
+                <div class="copy-mail" tabindex="0" (click)="copyEmails()"  (keydown.enter)="copyEmails()">
+                    <p>Copiar correos</p>
+                    <img src="imgs/copy-icon.svg" alt="botón copiar correos">
+                    <div *ngIf="copySuccess" class="copy-feedback">Correos copiados<img src="imgs/perro.png" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="apadrinamientosActivosActuales.length > 0; else sinApadrinamientosActivos">
+                <div class="solicitud-container">
+                    <ng-container class="we" *ngFor="let apadrinamiento of apadrinamientosActivosActuales">
+                        <app-admin-ficha-apadrinamiento [apadrinamiento]="apadrinamiento"
+                            (apadrinamientoCancelado)="onApadrinamientoCancelado($event)"></app-admin-ficha-apadrinamiento>
+                    </ng-container>
+                </div>
+            </div>
+            <ng-template #sinApadrinamientosActivos>
+                <div class="solicitud-container">
+                    <div class="cards">
+                        <h5>Sin apadrinamientos activos</h5>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+        <!-- Sección de Apadrinamientos Finalizados -->
+        <div class="solicitudes">
+            <h3>Finalizados</h3>
+            <div *ngIf="apadrinamientosFinalizadosActuales.length > 0; else sinApadrinamientosFinalizados">
+                <div class="solicitud-container">
+                    <ng-container class="we" *ngFor="let apadrinamiento of apadrinamientosFinalizadosActuales">
+                        <app-admin-ficha-apadrinamiento
+                            [apadrinamiento]="apadrinamiento"></app-admin-ficha-apadrinamiento>
+                    </ng-container>
+                </div>
+            </div>
+            <ng-template #sinApadrinamientosFinalizados>
+                <div class="solicitud-container">
+                    <div class="cards">
+                        <h5>Sin apadrinamientos finalizados</h5>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

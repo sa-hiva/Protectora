@@ -1,0 +1,35 @@
+<section id="sidebar">
+
+    <div class="sidebar-icon">
+        <a [routerLink]="'/admin'"><img src="/imgs/icons/animal.svg" alt=""><span>Animales</span></a>
+    </div>
+    <div class="sidebar-icon">
+        <a href="" [routerLink]="'/admin/solicitudes'"><img src="/imgs/icons/solicitudes.svg" alt="">Solicitudes</a>
+    </div>
+    <div class="sidebar-icon">
+        <a href="" [routerLink]="'/admin/historial-adopciones'"><img src="/imgs/icons/adopciones.svg"
+                alt="">Adopciones</a>
+    </div>
+    <div class="sidebar-icon">
+        <a href="" [routerLink]="'/admin/apadrinamientos'"><img src="/imgs/icons/pata.svg" alt="">Apadrinamientos</a>
+    </div>
+    <div class="sidebar-icon">
+        <a href="" [routerLink]="'/admin/admin-padrinos'"><img src="/imgs/icons/padrino2.svg" alt="">Padrinos</a>
+    </div>
+    <div class="sidebar-icon">
+        <a (click)="confirmarCerrarSesion()"><img src="/imgs/icons/logout.svg" alt="">Salir</a>
+    </div>
+</section>
+
+
+<div class="modal" *ngIf="modalCerrarSesion" (click)="cerrarModal()" (keydown)="handleKeyDown($event)">
+    <div class="modal-content" (click)="$event.stopPropagation()" (keydown)="handleKeyDown($event)">
+        <h4>¿Deseas cerrar sesión en tu cuenta?</h4>
+        <div class="modalbtns">
+            <div class="botones">
+                <button class="modificar" (click)="cerrarSesion()">Confirmar</button>
+                <button class="cancelar" (click)="cerrarModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>  

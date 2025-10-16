@@ -1,0 +1,40 @@
+<div id="perfil-padrino-nav">
+
+  <!-- Ítem de cierre (sólo en móvil) -->
+  <a class="padrino-nav-container close-menu-item" (click)="onClose()">
+    <button class="close-menu-btn" aria-label="Cerrar menú">×</button>
+  </a>
+
+  <a class="padrino-nav-container" [ngClass]="{active: vistaActual=== 'perfil-pagina'}"
+    (click)="cambiarVista('perfil-pagina')">
+    <button>Perfil público</button>
+  </a>
+  <a class="padrino-nav-container" [ngClass]="{active: vistaActual=== 'modificar-perfil'}"
+    (click)="cambiarVista('modificar-perfil')">
+    <button>Modificar perfil</button>
+  </a>
+  <a class="padrino-nav-container" [ngClass]="{active: vistaActual=== 'modificar-apadrinamientos'}"
+    (click)="cambiarVista('modificar-apadrinamientos')">
+    <button>Modificar apadrinamiento</button>
+  </a>
+  <a class="padrino-nav-container" [ngClass]="{active: vistaActual=== 'eliminar-apadrinamientos'}"
+    (click)="cambiarVista('eliminar-apadrinamientos')">
+    <button>Cancelar apadrinamiento</button>
+  </a>
+  <a class="padrino-nav-container" [ngClass]="{active: vistaActual=== 'cerrar-sesion'}"
+    (click)="confirmarCerrarSesion()">
+    <button>Cerrar sesión</button>
+  </a>
+</div>
+
+<a class="modal" *ngIf="modalCerrarSesion" (click)="cerrarModal()">
+  <a class="modal-content" (click)="$event.stopPropagation()">
+    <h4>¿Deseas cerrar sesión en tu cuenta?</h4>
+    <div class="modalbtns">
+      <div class="botones">
+        <button class="modificar" (click)="cerrarSesion()">Confirmar</button>
+        <button class="cancelar" (click)="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </a>
+</a>

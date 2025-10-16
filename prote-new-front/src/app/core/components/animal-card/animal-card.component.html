@@ -1,0 +1,18 @@
+<a class="animal-card" [href]="'/animales/' + animal.nombre + '/' + animal.id" target="_blank">
+    <div class="img-container">
+        <img [src]="urlServidorImgs + animal.foto" [alt]="animal.fotoAlt">
+        <div class="card-info">
+            <div class="animal-info">
+                <h4>{{animal.nombre}}</h4>
+                <p>🎂 {{animal.edad}}</p>
+            </div>
+            <div class="icon-container">
+                <img *ngIf="animal.sexo==='macho'" src="/imgs/icons/male.svg" alt="macho">
+                <img *ngIf="animal.sexo==='hembra'" src="/imgs/icons/female.svg" alt="hembra">
+            </div>
+        </div>
+        <div class="adoptado" *ngIf="animal.fechaAdopcion">
+            <p>Adoptado</p>
+        </div>
+    </div>
+</a>

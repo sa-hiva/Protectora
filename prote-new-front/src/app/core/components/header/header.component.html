@@ -1,0 +1,48 @@
+<header id="pc-header">
+    <div class="nav-container">
+        <a href="" (click)="goToHome()"><img id="nav-logo" src="imgs/logoprotesmall.png" alt="logotipo los olvidados">
+        </a>
+        <nav aria-label="Barra de navegacion">
+            <ul id="nav-navegation">
+                <li class="nav-item"><a routerLink="/home" routerLinkActive="active">Inicio</a></li>
+                <li class="nav-item"><a routerLink="/nuestros-animales" routerLinkActive="active">Animales</a></li>
+                <li class="nav-item"><a routerLink="/donaciones" routerLinkActive="active">Donaciones</a></li>
+                <button type="button" class="nav-button" routerLink="/padrinos" routerLinkActive="active">Área
+                    padrinos</button>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<nav id="mobile-header" aria-label="navegacion movil">
+    <ul id="mobile-navegation">
+        <li class="nav-item">
+            <a routerLink="/home" routerLinkActive="active" #activeLink="routerLinkActive" class="mobile-nav-item"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <img [src]="activeLink.isActive ? 'imgs/icons/inicio2.svg' : 'imgs/icons/inicio.svg'"
+                    alt="Inicio">Inicio
+            </a>
+        </li>
+        <li class="nav-item">
+            <a routerLink="/nuestros-animales" routerLinkActive="active" #activeAnimal="routerLinkActive"
+                class="mobile-nav-item" [routerLinkActiveOptions]="{ exact: true }">
+                <img [src]="activeAnimal.isActive ? 'imgs/icons/animal2.svg' : 'imgs/icons/animal.svg'"
+                    alt="Animales">Animales
+            </a>
+        </li>
+        <li class="nav-item">
+            <a routerLink="/donaciones" routerLinkActive="active" #activeDonar="routerLinkActive"
+                class="mobile-nav-item" [routerLinkActiveOptions]="{ exact: true }">
+                <img [src]="activeDonar.isActive ? 'imgs/icons/donar2.svg' : 'imgs/icons/donar.svg'" alt="Donar">Donar
+            </a>
+        </li>
+        <li class="nav-item">
+            <a routerLink="/padrinos" routerLinkActive="active" #activePadrino="routerLinkActive"
+                class="mobile-nav-item" [routerLinkActiveOptions]="{ exact: true }">
+                <img [src]="activePadrino.isActive ? 'imgs/icons/padrino2.svg' : 'imgs/icons/padrino.svg'"
+                    alt="Padrinos">Padrinos
+            </a>
+        </li>
+
+    </ul>
+</nav>

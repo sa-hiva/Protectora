@@ -1,0 +1,20 @@
+<div id="container-perfil-padrino" [ngClass]="{'perfil-publico': mostrar === 'perfil-publico'}" *ngIf="padrino || padrinoPublico" #perfil>
+    <div class="navegacion" *ngIf="mostrar === 'perfil-publico'" [ngClass]="{'perfil-personal': perfilPropio}">
+        <div>
+            <div class="botones-perfil" *ngIf="perfilPropio">
+                <a [routerLink]="['/padrinos']">Ver perfil</a>
+                <button type="button" id="boton-descargar" (click)="descargarImagen()">Descargar</button>
+            </div>
+        </div>
+        <button type="button" (click)="cerrarModal()">x</button>
+    </div>
+    <div class="perfil-padrino" [ngClass]="{'perfil-publico': mostrar === 'perfil-publico'}">
+        <app-perfil-padrino-publico [padrinoPublico]="padrinoPublico" *ngIf="padrinoPublico && descargaHecha && mostrar === 'perfil-publico'" [apadrinamientosPublicos]="apadrinamientosPublicos" [mostrar]="mostrar" (actualizarLogrosEnPadrino)="actualizarLogros($event)"></app-perfil-padrino-publico>
+        <app-perfil-padrino-privado [padrino]="padrino" *ngIf="padrino && descargaHecha && mostrar === 'perfil-pagina'" [mostrar]="mostrar" (actualizarLogrosEnPadrino)="actualizarLogros($event)"></app-perfil-padrino-privado>
+        <app-modificar-perfil [padrino]="padrino" *ngIf="mostrar === 'modificar-perfil' && padrino" (padrinoModificado)="actualizarPadrino($event)"></app-modificar-perfil>
+        <app-modificar-apadrinamientos [padrino]="padrino" *ngIf="mostrar === 'modificar-apadrinamientos' && padrino"></app-modificar-apadrinamientos>
+        <app-eliminar-apadrinamientos [padrino]="padrino" *ngIf="mostrar === 'eliminar-apadrinamientos' && padrino" (apadrinamientosActualizados)="actualizarApadrinamientos($event)"></app-eliminar-apadrinamientos>
+    </div>
+</div>
+
+<app-captura-perfil-padrino *ngIf="padrinoPublico && capturarPerfil" [padrinoPublico]="padrinoPublico" [mostrar]="mostrar" [apadrinamientosPublicos]="apadrinamientosPublicos" (imagenDescargada)="imagenDescargada()"></app-captura-perfil-padrino>

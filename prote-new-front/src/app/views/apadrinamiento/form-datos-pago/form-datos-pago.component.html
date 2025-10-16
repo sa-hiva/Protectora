@@ -1,0 +1,104 @@
+<div id="datos-pago" *ngIf="datosPagoForm && !procesoIniciado && !procesoTerminado" [formGroup]="datosPagoForm" class="contenedor-form">
+    <div class="contenido-form">
+        <h3>Datos de pago</h3>
+        <p *ngIf="apadrinamientoDoble" class="advertencia"><span class="advertencia-icon">⚠️</span>
+            ¡Este animal ya se encuentra entre tus apadrinados actuales! Por favor, continúa sólo si desear modificar tu
+            apadrinamiento.</p>
+        <div id="bento-grid">
+    
+                <div id="resumen-container">
+                    <div id="resumen">
+                        <div id="datos-padrino">
+                            <img id="avatar" [src]="urlServidorImgs + datosPadrinoForm.value?.avatar" alt="">
+                            <div id="texto-padrino">
+                                <p><span>Alias: </span> {{datosPadrinoForm.value?.alias}}</p>
+                                <p><span>Nombre: </span>{{datosPadrinoForm.value?.nombre}}
+                                    {{datosPadrinoForm.value?.apellidos}}</p>
+                                <p><span>Email: </span>{{datosPadrinoForm.value?.email}}</p>
+                            </div>
+                        </div>
+                        <div id="terms">
+                            <label for="terminos" class="checkbox-label"><input type="checkbox" formControlName="terminos"
+                                    id="terminos" [value]="datosPagoForm.get('terminos')?.value" required>
+                                <span class="checkbox-text">Los pagos se procesan de forma segura mediante <a href="https://stripe.com/es" target="_blank"
+                                        >Stripe</a>. Al continuar, aceptas nuestros <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">términos y
+                                        condiciones</a> y nuestra <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer">política de Privacidad</a>
+.</span></label>
+                        </div>
+                    </div>
+                    
+                </div>
+            <div id="pago-grid">
+                <app-slider [control]="importeControl" />
+                <app-card [obtenerPaymentMethodId] = "obtenerPaymentMethodId" [datosPadrinoForm]="datosPadrinoForm" (paymentMethodIdObtenido)="procesarPago($event)" (errorPago)="errorPaymentMethod($event)"></app-card>
+
+<!-- 
+                <div>
+                    <div class="selector-tarjeta"
+                        [ngClass]="{'visa': tipoTarjeta === 'visa', 'mastercard': tipoTarjeta === 'mastercard', 'amex': tipoTarjeta === 'amex'}">
+                        <div class="card-header">
+                            <img [src]="iconoTarjeta[tipoTarjeta]" class="card-logo" alt="">
+                        </div>
+                        <div class="numero-tarjeta">
+                            <label for="">Número de tarjeta</label>
+                            <div id="card-element"></div>
+                        </div>
+                        <div class="stripe-fields">
+                            <div>
+                                <label for="">Caducidad</label>
+                                <div id="exp-element"></div>
+                            </div>
+                            <div>
+                                <label for="">CVC</label>
+                                <div id="cvc-element"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div> -->
+
+            </div>
+            <span class="error"
+                    *ngIf="datosPagoForm.get('terminos')?.hasError('required') && datosPagoForm.get('terminos')?.touched">
+                    Debes aceptar los términos y condiciones para continuar.
+                            </span>
+                            <span *ngIf="mensajeErrorStripe && !(datosPagoForm.get('terminos')?.hasError('required') && datosPagoForm.get('terminos')?.touched)"></span>
+        </div>
+      
+        <div class="botones">
+            <button type="button" class="cancelar" (click)="volverAtras()">Anterior</button>
+            <button type="button" class="button-aceptar" [disabled]="desactivado" (click)="generarPaymentMethodId()">Pagar</button>
+        </div>
+    </div>
+</div>
+
+        <div id="contenido-loader" *ngIf="procesoIniciado">
+            <h4>Procesando tu pago...</h4>
+            <p>Por favor, espera mientras procesamos tu pago. Esto puede tardar unos segundos.</p>
+            <canvas class="riveLoaderCanvas" #riveLoaderCanvas width="400" height="400"></canvas>
+        </div>
+
+        <div id="contenido-confirmacion" *ngIf="procesoTerminado && !errorProcesamientoPago">
+               <canvas class="riveConfirmationCanvas" #riveConfirmationCanvas width="400" height="400"></canvas>
+            <h4>¡Tu apadrinamiento se ha completado correctamente!</h4>
+            <p>En breve recibirás un correo electrónico de confirmación con los datos de tu apadrinamiento y un enlace a
+                tu
+                perfil de padrino. Gracias por tu interés en apoyar a nuestros animales. </p>
+            <div class="botones">
+                <a [routerLink]="['/padrinos']" class="button-aceptar" >Ir a mi Perfil</a>
+                <a [routerLink]="['/animales/', animalElegido.nombre, animalElegido.id]" class="cancelar">Volver a
+                    {{animalElegido.nombre}}</a>
+            </div>
+        </div>
+
+          <div id="contenido-error" *ngIf="procesoTerminado && errorProcesamientoPago">
+            <canvas class="riveErrorCanvas" #riveErrorCanvas width="400" height="400"></canvas>
+             <h4>No se ha podido autenticar tu método de pago</h4>
+            <p>{{this.textoErrorPago}} </p>
+            <div class="botones">
+                <a [routerLink]="['/']" class="button-aceptar" *ngIf="!modificando">Volver a Inicio</a>
+                <a [routerLink]="['/padrinos']" class="button-aceptar" *ngIf="modificando">Volver a mi Perfil</a>
+                <a [routerLink]="['/animales/', animalElegido.nombre, animalElegido.id]" class="cancelar">Volver a
+                    {{animalElegido.nombre}}</a>
+            </div>
+        </div>

@@ -1,0 +1,33 @@
+<div id="main-content">
+    <section id="zona-ficha">
+        <div id="ficha">
+            <h2 *ngIf="animal.especie === 'perro'" class="titulo-news">🐶 {{animal.nombre}} News</h2>
+            <h2 *ngIf="animal.especie === 'gato'" class="titulo-news">😺 {{animal.nombre}} News</h2>
+            <div id="news-container">
+                <ng-container *ngIf="animal.news && animal.news.length > 0; else noNews">
+                    <div class="bloque-noticia" *ngFor="let noticia of animal.news">
+                        <article class="noticia">
+                            <div class="noticia-header">
+                                <div class="fecha-noticia">{{noticia.fecha | date: 'dd-MM-yyyy'}}</div>
+                                <div class="titulo-noticia">{{noticia.titular}}</div>
+                            </div>
+                            <p class="noticia-content">{{noticia.texto}}</p>
+                        </article>
+                        <div class="botones">
+                            <button class="editar" (click)="editarNew(noticia, animal.id)">Editar</button>
+                            <button class="eliminar" (click)="eliminarNew(noticia)">Eliminar</button>
+                        </div>
+                    </div>
+                </ng-container>
+        </div>
+
+            <ng-template #noNews>
+                <div class="noNew">
+                    <p class="sin-noticias">No hay noticias disponibles para {{animal.nombre}}.</p>
+                    <button type="button" class="no-new-button" main-button (click)="irANuevaNew(animal.id)">Añadir New</button>
+                </div>
+            </ng-template>
+            <div class="volver-container"><button class="volver" main-button (click)="volverAtras()">Volver</button></div>
+        </div>
+    </section>
+</div>

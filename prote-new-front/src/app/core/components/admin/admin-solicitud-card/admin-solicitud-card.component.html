@@ -1,0 +1,15 @@
+<div *ngIf="solicitud" class="solicitud-card" (click)="goToSolicitud(solicitud)" (keydown.enter)="goToSolicitud(solicitud)">
+    <div class="solicitud-card-titular">
+        <h3>Solicitud de adopción nº {{solicitud.numeroSolicitud}}</h3>
+        <p class="pendiente" *ngIf="solicitud.estadoSolicitud === 'aprobada'"><span>🟢</span>Aprobada</p>
+        <p class="pendiente" *ngIf="solicitud.estadoSolicitud === 'pendiente'"><span>🟠</span>Pendiente</p>
+        <p class="pendiente" *ngIf="solicitud.estadoSolicitud === 'denegada'"><span>🔴</span>Denegada</p>
+    </div>
+    <div class="solicitud-card-content">
+        <div class="solicitud-card-content-text">
+            <p>{{solicitud.nombre}} {{solicitud.apellidos}} quiere adoptar a {{solicitud.nombreAnimal}}</p>
+            <p>10/10/2025</p>
+        </div>
+        <img class="imagen-solicitud" [src]="urlServidorImgs + solicitud.fotoAnimal" alt="foto de {{solicitud.nombreAnimal}}">
+    </div>
+</div>

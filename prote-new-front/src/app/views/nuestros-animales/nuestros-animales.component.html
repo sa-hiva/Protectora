@@ -1,0 +1,13 @@
+<div class="main-content">
+    <section id="division">
+      
+        <app-side-nav [filtrosActivos]="filtrosActivos" (filtrosModificados)="filtrarAnimales($event)" (busquedaActivada)="buscar($event)"></app-side-nav>
+      
+        <section id="galeria-animales">
+            <app-animales-grid [animales]="animalesMostrados"></app-animales-grid>
+            <button class="button-carga" main-button (click)="cargarMas()" *ngIf="!limitePaginacion">Cargar más</button>
+        </section>
+
+        
+    </section>
+</div>

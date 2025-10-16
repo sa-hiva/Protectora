@@ -1,0 +1,60 @@
+<div class="logros-box">
+    <div class="logros-titulo">
+        <h4>{{titulo}}</h4>
+    </div>
+    <div class="logros-coleccion">
+        <div class="slot-container" *ngFor="let logro of logros">
+
+            <div class="logro-wrapper" tabindex="0" *ngIf="logro.visto" (click)="abrirModalLogro(logro)"
+                (keydown.enter)="abrirModalLogro(logro)" style="cursor:pointer;">
+                <img class="logro" [src]="urlServidorImgs + logro.imagen" [alt]="logro.alt"
+                    [class.animar-logro]="logro.animar">
+                <div class="tooltip" [ngClass]="{'gris': logro.rareza === 1,
+                                                 'verde': logro.rareza === 2,
+                                                 'azul':  logro.rareza === 3,
+                                                 'morado': logro.rareza === 4,
+                                                 'dorado': logro.rareza === 5 }">
+                    <!-- Si la rareza es 6, aplicamos el efecto arcoíris solo al span interno -->
+                    <span *ngIf="logro.rareza === 6" class="arcoiris">{{ logro.nombre }}</span>
+                    <span *ngIf="logro.rareza !== 6">{{ logro.nombre }}</span>
+                </div>
+            </div>
+
+            <div class="contenedor-regalo" tabindex="0" (click)="abrirRegalo(logro, tapa, regalo, bolita)"
+                (keydown.enter)="abrirRegalo(logro, tapa, regalo, bolita)" *ngIf="!logro.visto">
+
+                <img src="imgs/tapa.svg" alt="" class="tapa" #tapa>
+                <div class="bolita" #bolita></div>
+                <img src="imgs/regalo.svg" alt="" class="regalo" #regalo>
+            </div>
+
+        </div>
+        <div class="slot-container" *ngFor="let empty of arraySlotsVacios">
+            <div class="slot"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-logro" *ngIf="modalVisible" (click)="cerrarModalLogro()" (keydown)="handleKeyDown($event)">
+    <div class="modal-content" (click)="$event.stopPropagation()" (keydown)="handleKeyDown($event)">
+        <button class="cerrar-x" (click)="cerrarModalLogro()" (keydown.escape)="cerrarModalLogro()">×</button>
+        <img [src]="urlServidorImgs + logroSeleccionado.imagen" [alt]="logroSeleccionado.alt" class="imagen-grande">
+        <h4 class="titulo">
+            <!-- Si la rareza es 6, se aplica la clase arcoiris solo al span interno -->
+            <span *ngIf="logroSeleccionado.rareza === 6" class="arcoiris">
+                {{ logroSeleccionado.nombre }}
+            </span>
+            <!-- Para el resto de rarezas se usa ngClass con las clases predefinidas -->
+            <span *ngIf="logroSeleccionado.rareza !== 6" [ngClass]="{
+                'gris': logroSeleccionado.rareza === 1,
+                'verde': logroSeleccionado.rareza === 2,
+                'azul':  logroSeleccionado.rareza === 3,
+                'morado': logroSeleccionado.rareza === 4,
+                'dorado': logroSeleccionado.rareza === 5
+              }">
+                {{ logroSeleccionado.nombre }}
+            </span>
+        </h4>
+        <p class="descripcion">{{ logroSeleccionado.descripcion }}</p>
+    </div>
+</div>

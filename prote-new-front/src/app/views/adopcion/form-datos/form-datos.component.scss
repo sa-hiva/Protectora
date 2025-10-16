@@ -1,0 +1,89 @@
+#datos-personales {
+    margin: .5em 0;
+}
+
+#datos-personales label {
+    margin: 1rem 0 0.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input {
+    margin: .25em 0;
+    padding: .75em;
+    border-radius: 7px;
+    border: 1px solid #6a6a6a5d;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.horizontal{
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.double-display{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+}
+
+.triple-display{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: 1rem;
+}
+
+.titulo-seccion{
+    font-variant: small-caps;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+}
+
+.titulo-form{
+    display: none;
+}
+
+
+@media screen and (max-width: 680px) {
+    
+
+    #datos-personales {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 400px;
+    }
+
+    .titulo-form{
+        display: block;
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    .double-display{
+        grid-template-columns: 1fr;
+
+    }
+    .triple-display{
+        grid-template-columns: 1fr;
+    }
+   
+}
+
+
+
+@media screen and (max-width: 420px) {
+    
+
+    #datos-personales {
+        width: 300px;
+    }
+
+}

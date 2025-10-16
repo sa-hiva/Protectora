@@ -1,0 +1,201 @@
+button {
+    all: unset;
+  }
+  
+  h1 {
+    margin-bottom: 1rem;
+    font-size: 20px;
+  }
+  
+  #main-content {
+    background-color: var(--secondary-background-color);
+    height: 100vh;
+    flex-grow: 1;
+    display: grid;
+    place-items: center;
+  }
+  
+  /* --- Títulos y secciones de noticias --- */
+  #news-section h2 {
+    font-family: var(--fuente-secundaria);
+    font-weight: 600;
+    font-size: 35px;
+    margin-bottom: 1rem;
+  }
+  
+  /* --- Contenedor de noticias --- */
+  #news-container {
+    background-color: white;
+    border-radius: 15px;
+    padding: 2em;
+    max-width: 800px;
+    box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.1);
+    overflow-y: scroll;
+    max-height: 500px;
+  }
+  
+  #news-container::-webkit-scrollbar {
+    width: 3px;
+  }
+  
+  #news-container::-webkit-scrollbar-thumb {
+    background: rgba(106, 106, 106, 0.5);
+    border-radius: 4px;
+  }
+  
+  #news-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(106, 106, 106, 0.7);
+  }
+  
+  /* --- Bloque de noticia --- */
+  .bloque-noticia {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #c7c7c7;
+    margin-bottom: 15px;
+  }
+  
+  .bloque-noticia:last-of-type {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  
+  .noticia-header {
+    display: flex;
+    flex-direction: row;
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+  
+  .fecha-noticia {
+    margin-right: 8px;
+  }
+  
+  .noticia-content {
+    font-weight: 400;
+    color: #777777;
+    padding-bottom: 15px;
+    font-size: 14px;
+  }
+  
+  /* --- Zona de botones --- */
+  .botones {
+    margin: 0 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .botones button {
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .editar {
+    background-color: #2ECC71;
+  }
+  
+  .editar:hover {
+    background-color: #27AE60;
+  }
+  
+  .eliminar {
+    background-color: #E74C3C;
+    color: var(--background-color);
+  }
+  
+  .eliminar:hover {
+    background-color: #C0392B;
+  }
+  
+  .noNew {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .no-new-button {
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+  }
+  
+  .volver-container {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .volver {
+    padding: 0.5rem 1rem;
+    margin: 1rem 2rem 1rem 0;
+    align-self: center;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  .volver:hover {
+    background-color: unset;
+    transform: scale(1.05);
+  }
+  
+  /* --- Media Queries --- */
+  @media screen and (max-width: 1200px) {
+    #main-content {
+      overflow-y: scroll;
+    }
+    
+    /* Aplica el mismo estilo a scrollbars de #main-content y .grid-cards */
+    #main-content::-webkit-scrollbar,
+    .grid-cards::-webkit-scrollbar {
+      width: 3px;
+    }
+    
+    #main-content::-webkit-scrollbar-thumb,
+    .grid-cards::-webkit-scrollbar-thumb {
+      background: rgba(106, 106, 106, 0.5);
+      border-radius: 4px;
+    }
+    
+    #main-content::-webkit-scrollbar-thumb:hover,
+    .grid-cards::-webkit-scrollbar-thumb:hover {
+      background: rgba(106, 106, 106, 0.7);
+    }
+  }
+  
+  @media screen and (max-width: 1000px) {
+    #main-content {
+      padding: 2rem;
+    }
+  }
+  
+  @media screen and (max-width: 680px) {
+    .bloque-noticia {
+      flex-direction: column;
+    }
+    
+    .botones {
+      width: 100%;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    
+    /* Ajustes específicos en el contenedor de noticias */
+    #news-container {
+      /* Se mantienen los mismos estilos, pero se quita la restricción max-height */
+      max-height: unset;
+    }
+  }
+      

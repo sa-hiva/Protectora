@@ -1,0 +1,7 @@
+<div id="main-content">
+  <div class="apadrinamientos-header">
+    <h2>Apadrinamientos</h2>
+    <app-searchbar [origen]="'solicitudes'" (busquedaRealizada)="buscar($event)"></app-searchbar>
+  </div>
+  <app-admin-apadrinamietos-card-container [textoBusqueda]="textoBusqueda"></app-admin-apadrinamietos-card-container>
+</div>

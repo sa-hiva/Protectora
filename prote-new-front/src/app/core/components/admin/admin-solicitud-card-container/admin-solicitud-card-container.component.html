@@ -1,0 +1,40 @@
+<section id="main-solicitudes">
+    <div class="solicitud-grid">
+        <h1>Pendientes</h1>
+        <div *ngIf="solicitudesPendientes; else sinSolicitudesPendientes" class="solicitud-container">
+            <app-admin-solicitud-card *ngFor="let solicitud of solicitudesPendientes" [solicitud]="solicitud"></app-admin-solicitud-card>
+        </div>
+
+        <ng-template #sinSolicitudesPendientes>
+            <div class="solicitud-container">
+                <p class="mensaje-vacio">No hay solicitudes pendientes por el momento 🐾</p>
+            </div>
+        </ng-template>
+    </div>
+
+    <div class="solicitud-grid">
+        <h1>Aprobadas</h1>
+        <div class="solicitud-container" *ngIf="solicitudesAprobadas; else sinSolicitudesAprobadas">
+            <app-admin-solicitud-card *ngFor="let solicitud of solicitudesAprobadas" [solicitud]="solicitud"></app-admin-solicitud-card>
+        </div>
+
+         <ng-template #sinSolicitudesAprobadas>
+            <div class="solicitud-container">
+                <p class="mensaje-vacio">No hay solicitudes aprobadas por el momento 🐾</p>
+            </div>
+        </ng-template>
+    </div>
+
+    <div class="solicitud-grid">
+        <h1>Denegadas</h1>
+        <div class="solicitud-container" *ngIf="solicitudesDenegadas; else sinSolicitudesDenegadas">
+            <app-admin-solicitud-card *ngFor="let solicitud of solicitudesDenegadas" [solicitud]="solicitud"></app-admin-solicitud-card>
+        </div>
+    </div>
+
+    <ng-template #sinSolicitudesDenegadas>
+        <div class="solicitud-container">
+            <p class="mensaje-vacio">No hay solicitudes denegadas por el momento 🐾</p>
+        </div>
+    </ng-template>
+</section>

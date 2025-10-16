@@ -1,0 +1,58 @@
+#contenido-seleccion {
+    margin-left: 100px;
+    position: relative;
+    background-color: #f7f7f7;
+}
+
+#borrarModalContainer {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 100px;
+}
+
+#borrarModal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--shadow);
+    width: fit-content;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background-color: white;
+    border-radius: 1rem;
+    gap: .6rem;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    margin-top: .6rem;
+    gap: 1rem;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.aceptar {
+    padding: .5rem 1rem;
+    background-color: var(--secondary-color);
+    color: var(--background-color);
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.aceptar:hover {
+    background-color: var(--accent-color);
+}
+
+.cancelar {
+
+    padding: .5rem 0;
+    font-weight: 500;
+}

@@ -1,0 +1,41 @@
+.opciones-donacion{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 76px;
+    text-align: center;
+    padding: 6rem 0;
+}
+
+@media(max-width: 1600px){
+    .opciones-donacion{
+        padding: 4rem 0;
+        gap: 48px;
+    }
+}
+
+@media(max-width: 1280px){
+    .opciones-donacion{
+        padding: 4rem 0;
+        gap: 36px;
+    }
+}
+
+
+@media(max-width: 1100px){
+    .opciones-donacion{
+    
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px;
+    }
+
+}
+
+@media screen and (max-width: 679px) {
+
+    .opciones-donacion{
+    
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+  
+  }

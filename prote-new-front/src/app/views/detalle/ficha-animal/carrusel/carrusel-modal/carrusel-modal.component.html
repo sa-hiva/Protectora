@@ -1,0 +1,7 @@
+<div class="modal" id="modal" [ngClass]="{ 'open': isOpen }" (click)="closeModal()" (keydown.enter)="closeModal()" tabindex="0">
+    <span class="close"(click)="closeModal()"  (keydown.enter)="closeModal()"
+  tabindex="0" >&times;</span>
+    <img class="modal-content" id="modal-image" [src]="urlServidorImgs + fotos[currentSlide].src" [alt]="fotos[currentSlide].alt" (click)="$event.stopPropagation()"  tabindex="0"(keydown.enter)="closeModal()">
+    <button class="arrow prev" (click)="changeSlide(-1); $event.stopPropagation()">&lt;</button>
+    <button class="arrow next" (click)="changeSlide(+1); $event.stopPropagation()">&gt;</button>
+</div>

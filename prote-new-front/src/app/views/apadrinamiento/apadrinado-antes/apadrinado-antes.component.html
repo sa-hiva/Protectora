@@ -1,0 +1,58 @@
+<div class="contenedor-form" tabindex="0" (click)="mostrarFormulario()" (keydown)="mostrarFormulario()">
+    <div class="contenido-form" tabindex="0" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        <div *ngIf="!padrinoExistente && !emailEnviado && !primerEmail && !yaApadrinado">
+            <h2>¿Has apadrinado con nosotros antes?</h2>
+            <div class="botones">
+                <button class="aceptar" (click)="yaApadrinado = true">Sí</button>
+                <button class="cancelar" (click)="mostrarFormulario()">No</button>
+            </div>
+        </div>
+
+        <div *ngIf="padrinoExistente && !emailEnviado  && !primerEmail">
+            Ya existe un padrino con ese email
+        </div>
+
+        <div *ngIf="yaApadrinado && !emailEnviado" class="email-form">
+            <div class="login-text">
+                <h1>Inicia sesión para continuar</h1>
+                <p>Recuerde que para poder iniciar sesión debe haber apadrinado previamente</p>
+            </div>
+            <input type="email" id="email" [(ngModel)]="email" placeholder="Introduce tu email" (keyup.enter)="comprobarValidacion()" required>
+            
+            <div class="email-form" *ngIf="errorNoEsPadrino">
+                <p class="error">El email que has introducido no está registrado como padrino.</p>
+            </div>
+
+            <button class="aceptar" (click)="comprobarValidacion()"(keyup.enter)="comprobarValidacion()">Continuar</button>
+            <button type="button" class="cancelar" (click)="mostrarFormulario()">Cancelar</button>
+        </div>
+
+        <div *ngIf="emailEnviado || (primerEmail && primerEmail.length > 0)" class="email-form">
+            <h2>Comprueba tu email</h2>
+            <label for="codigo">Introduce el código de 6 dígitos que hemos enviado a tu correo</label>
+            <div class="codigo-inputs">
+                <input type="text" maxlength="1" *ngFor="let campo of codigoArray; let i = index; trackBy: trackByFn"
+                    [(ngModel)]="codigoArray[i]" (input)="moverAlSiguiente(i, $event)"
+                    (keydown)="teclaPresionada(i, $event)" (paste)="manejarPegado($event)" (keyup.enter)="confirmarCodigoAcceso()" class="codigo-casilla" />
+            </div>
+
+            <div class="email-form" *ngIf="errorCodigoAcceso">
+                <p class="error">El código de acceso es incorrecto. Por favor, verifica tu correo electrónico y vuelve a
+                    intentarlo.</p>
+            </div>
+
+            <button class="aceptar" (click)="confirmarCodigoAcceso()"
+                (keyup.enter)="confirmarCodigoAcceso()">Confirmar</button>
+            <button type="button" class="cancelar" (click)="mostrarFormulario()">Cancelar</button>
+
+            <div>
+                <p class="reenviar" tabindex="0" [class.disabled]="contador > 0" (click)="reenviarCodigo()" (keydown.enter)="reenviarCodigo()">
+                    Reenviar Código
+                    <span *ngIf="contador > 0"> ({{ contador }}s)</span>
+                </p>
+
+
+            </div>
+        </div>
+
+    </div>

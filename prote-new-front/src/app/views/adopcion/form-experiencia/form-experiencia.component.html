@@ -1,0 +1,77 @@
+<!-- Para quién es el animal que vas a adoptar -->
+<div *ngIf="experienciaForm" [formGroup]="experienciaForm">
+    <div class="double-display">
+        <!-- ¿Has tenido animales antes? -->
+        <div class="form-group sino">
+            <label for="experiencia" class="pregunta">¿Has tenido animales antes?</label>
+            <div class="radio-group">
+                <label for="experienciaPrevia-si">
+                    <input id="experienciaPrevia-si" class="radio-sino" type="radio" formControlName="experienciaPrevia" value="si" required />
+                    <span>Sí</span>
+                </label>
+                <label for="experienciaPrevia-no">
+                    <input id="experienciaPrevia-no" class="radio-sino" type="radio" formControlName="experienciaPrevia" value="no" required />
+                    <span>No</span>
+                </label>
+            </div>
+            <span class="error" *ngIf="experienciaForm.controls['experienciaPrevia'].errors?.['required'] && experienciaForm.controls['experienciaPrevia'].touched">
+                Debes seleccionar una opción.
+            </span>
+        </div>
+
+        <!-- ¿Tienes animales ahora? -->
+        <div class="form-group sino">
+            <label for="animalesActuales" class="pregunta">¿Tienes animales ahora?</label>
+            <div class="radio-group">
+                <label for="animalesActuales-si">
+                    <input id="animalesActuales-si" class="radio-sino" type="radio" formControlName="animalesActuales" value="si" required />
+                    <span>Sí</span>
+                </label>
+                <label for="animalesActuales-no">
+                    <input id="animalesActuales-no" class="radio-sino" type="radio" formControlName="animalesActuales" value="no" required />
+                    <span>No</span>
+                </label>
+            </div>
+            <span class="error" *ngIf="experienciaForm.controls['animalesActuales'].errors?.['required'] && experienciaForm.controls['animalesActuales'].touched">
+                Debes seleccionar una opción.
+            </span>
+        </div>
+    </div>
+
+    <!-- Experiencia con animales -->
+    <div class="form-group full-width">
+        <label class="pregunta" for="experienciaDetallada">Cuéntanos brevemente tu experiencia con animales:</label>
+        <textarea id="experienciaDetallada" formControlName="experienciaDetallada" rows="2" required></textarea>
+        <span class="error" *ngIf="experienciaForm.controls['experienciaDetallada'].errors?.['required'] && experienciaForm.controls['experienciaDetallada'].touched">
+            Este campo es obligatorio.
+        </span>
+        <span class="error" *ngIf="experienciaForm.controls['experienciaDetallada'].errors?.['pattern'] && experienciaForm.controls['experienciaDetallada'].touched">
+            No puedes dejar este campo vacío.
+        </span>
+    </div>
+
+    <!-- Motivación para adoptar -->
+    <div class="form-group full-width">
+        <label class="pregunta" for="motivacion">
+            ¿Por qué quieres adoptar? ¿Qué te ha impulsado a buscar un compañero de vida?
+        </label>
+        <textarea id="motivacion" formControlName="motivacion" rows="2" required></textarea>
+        <span class="error" *ngIf="experienciaForm.controls['motivacion'].errors?.['required'] && experienciaForm.controls['motivacion'].touched">
+            Este campo es obligatorio.
+        </span>
+        <span class="error" *ngIf="experienciaForm.controls['motivacion'].errors?.['pattern'] && experienciaForm.controls['motivacion'].touched">
+            No puedes dejar este campo vacío.
+        </span>
+    </div>
+
+    <!-- Comentarios -->
+    <div class="form-group full-width">
+        <label class="pregunta" for="comentarios">Comentarios <span>(opcionales)</span>:</label>
+        <textarea id="comentarios" formControlName="comentarios" rows="2"></textarea>
+        <span class="error" *ngIf="experienciaForm.controls['comentarios'].errors?.['pattern'] && experienciaForm.controls['comentarios'].touched">
+            No puedes dejar este campo vacío.
+        </span>
+    </div>
+
+    
+</div>

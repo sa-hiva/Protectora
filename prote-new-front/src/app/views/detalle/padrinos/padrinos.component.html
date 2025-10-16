@@ -1,0 +1,30 @@
+<h3>Padrinos y Madrinas</h3>
+
+<ng-container *ngIf="apadrinamientos.length > 0; else noPadrinos">
+    <app-padrino-card *ngFor="let apadrinamiento of apadrinamientosFiltrados" [padrino]="apadrinamiento.padrinoPublico"
+        [nombre]="animal.nombre" [tiempoPadrino]="apadrinamiento.tiempoPadrino"
+        [finalizado]="apadrinamiento.estatus === 'finalizado'" tabindex="0"
+        (click)="verPerfilPadrino(apadrinamiento.padrinoPublico)"
+        (keydown.enter)="verPerfilPadrino(apadrinamiento.padrinoPublico)">
+    </app-padrino-card>
+</ng-container>
+
+<ng-template #noPadrinos>
+    <div id="no-padrinos-container" *ngIf="!animal.fechaAdopcion">
+        <p class="no-padrinos"> {{animal.nombre}}, Necesita padrinos 😿</p>
+        <a [routerLink]="['/apadrinar', animal.nombre, animal.id]" class="boton boton-apadrinar">Ser su primer
+            padrino</a>
+    </div>
+    <div id="adoptado-container" *ngIf="animal.fechaAdopcion">
+        <p class="no-padrinos"> {{animal.nombre}} no esta dispoblie para apadrinar, porque ha encontrado un hogar.🎉</p>
+        <p class="no-padrinos felicidades"> ¡¡Felicidades, {{animal.nombre}}!! </p>
+    </div>
+</ng-template>
+
+<div id="ficha-padrino-container" class="modal-container" *ngIf="mostrarFichaPadrino && padrinoFicha" tabindex="0"
+    (click)="cerrarPerfilPadrino()" (keydown.enter)="cerrarPerfilPadrino()">
+
+    <app-contenedor-scroll [padrinoPublico]="padrinoFicha" [mostrar]="'perfil-publico'" class="modal" tabindex="0"
+        (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()"
+        (cerrar)="cerrarPerfilPadrino()"></app-contenedor-scroll>
+</div>

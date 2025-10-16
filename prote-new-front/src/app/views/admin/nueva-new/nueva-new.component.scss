@@ -1,0 +1,9 @@
+#nav-margin{
+    margin-left: 100px;
+}
+
+@media screen and (max-width: 380px) {
+    #nav-margin{
+      background-color: white;
+    }
+}

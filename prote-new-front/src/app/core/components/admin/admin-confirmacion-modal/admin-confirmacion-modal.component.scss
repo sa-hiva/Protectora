@@ -1,0 +1,38 @@
+button{
+    all:unset;
+}
+
+.modal-container {
+    display: grid;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 1rem;
+    gap: 2rem;
+}
+
+img{
+    width: 80px;
+}
+
+.modal-buttons{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.add-button{
+    background-color: var(color-primary);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    font-weight: bold;
+    color: white;
+}

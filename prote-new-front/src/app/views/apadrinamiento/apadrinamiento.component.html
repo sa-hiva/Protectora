@@ -1,0 +1,22 @@
+<div id="main-apadrinamiento" *ngIf="procesoInicializado">
+    <app-info-lateral [animalElegido]="animalElegido" [origen]="'apadrinamiento'" [ngClass]="{'movil':empezarMovil}"></app-info-lateral>
+    <div class="container" [ngClass]="{'movil-form':empezarMovil}" >
+        <div *ngIf="!procesoIniciado && !procesoTerminado">
+            <app-apadrinado-antes *ngIf="currentStep === 1" [padrinoExistente]="emailPadrinoExistente"
+                [primerEmail]="primerEmail" (padrinoConfirmado)="preRellenarFormulario($event)"
+                (padrinoNuevo)="funcionOcultarModal()" (padrinoNuevoValidado)="pasarAlResumen()"></app-apadrinado-antes>
+            <app-form-datos-padrino *ngIf="currentStep < 3" [datosPadrinoForm]="datosPadrinoFormGroup" class="contenido-form"
+                 (datosEnviados)="validarPrimerRegistro();"
+                (padrinoExistente)="alertarPadrinoExistente($event)"
+                (mostrarSelectorAnimal)="volverAtrasMovil()"></app-form-datos-padrino>
+            <app-form-datos-pago *ngIf="animalElegido && (currentStep === 3 || currentStep === 4) "  [apadrinamientoForm]="apadrinamientoForm" [animalElegido]="animalElegido"
+                [apadrinamientoDoble]="apadrinamientoDoble" [modificando]="modificando" class="contenido-form"
+               (mostrarEditorPadrino)="currentStep = 2"
+                (mostrarSelectorAnimal)="  volverAtrasMovil()"></app-form-datos-pago>
+        </div>
+
+    </div>
+    <a class="boton-movil" (click)="empezarProcesoMovil()" [ngClass]="{'movil':empezarMovil}">
+        <button class="empezar" type="button">Empezar proceso</button>
+    </a>
+</div>

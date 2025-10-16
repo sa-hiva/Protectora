@@ -1,0 +1,243 @@
+<div id="main-ficha">
+    <div id="ficha-contenedor" *ngIf="!procesoAddEnd && !procesoEditEnd">
+        <h1 *ngIf="!animal">Añadir un animal</h1>
+        <h1 *ngIf="animal">Modificar Información de un Animal</h1>
+        <form id="ficha" #fichaAnimalForm="ngForm" (ngSubmit)="enviarFormulario(fichaAnimalForm)">
+            <div class="textos">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" [(ngModel)]="fichaNueva.nombre"
+                        placeholder="Introduce el nombre del animal" required maxlength="20" pattern="^(?!\s*$).+"
+                        (blur)="markFormAsTouched()">
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['nombre']?.errors?.['required'] && fichaAnimalForm.controls['nombre'].touched">El
+                        nombre es obligatorio.</span>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['nombre']?.errors?.['pattern'] && fichaAnimalForm.controls['nombre'].touched">El
+                        nombre no puede estar vacío.</span>
+                </div>
+                <div class="form-group">
+                    <label for="raza">Raza</label>
+                    <input type="text" id="raza" name="raza" [(ngModel)]="fichaNueva.raza" maxlength="20"
+                        placeholder="Introduce la raza" required pattern="^(?!\s*$).+" (blur)="markFormAsTouched()">
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['raza']?.errors?.['required'] && fichaAnimalForm.controls['raza'].touched">La
+                        raza es obligatoria.</span>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['raza']?.errors?.['pattern'] && fichaAnimalForm.controls['raza'].touched">La
+                        raza no puede estar vacía.</span>
+                </div>
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" [attr.max]="fechaHoy" id="fechaNacimiento" name="fechaNacimiento"
+                        [(ngModel)]="fichaNueva.fechaNacimiento" required (blur)="markFormAsTouched()">
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['fechaNacimiento']?.errors?.['max'] && fichaAnimalForm.controls['fechaNacimiento'].touched">La
+                        fecha de nacimiento no puede ser futura.</span>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['fechaNacimiento']?.errors?.['required'] && fichaAnimalForm.controls['fechaNacimiento'].touched">La
+                        fecha de nacimiento es obligatoria.</span>
+                </div>
+                <div class="form-group">
+                    <label for="fechaEntrada">Fecha de entrada en el refugio</label>
+                    <input type="date" [attr.max]="fechaHoy" id="fechaEntrada" name="fechaEntrada"
+                        [(ngModel)]="fichaNueva.fechaEntrada" (blur)="markFormAsTouched()" required>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['fechaEntrada']?.errors?.['required'] && fichaAnimalForm.controls['fechaEntrada'].touched">La
+                        fecha de entrada es obligatoria.</span>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['fechaEntrada']?.errors?.['max'] && fichaAnimalForm.controls['fechaEntrada'].touched">La
+                        fecha de entrada no puede ser futura.</span>
+                </div>
+                <div class="form-group">
+                    <p class="pregunta">¿Tiene necesidades especiales?</p>
+                    <div class="radio-group">
+                        <label for="necesidadesSi"><input id="necesidadesSi" type="radio" name="necesidadesEspeciales"
+                                [value]="true" [(ngModel)]="fichaNueva.necesidadesEspeciales"
+                                (blur)="markFormAsTouched()" required><span>Sí</span></label>
+                        <label for="necesidadesNo"><input id="necesidadesNo" type="radio" name="necesidadesEspeciales"
+                                [value]="false" [(ngModel)]="fichaNueva.necesidadesEspeciales"
+                                (blur)="markFormAsTouched()" required><span>No</span></label>
+                        <input type="text" name="necesidadesEspecialesTexto" id="necesidadesEspecialesTexto"
+                            [(ngModel)]="fichaNueva.necesidadesEspecialesTexto" placeholder="Especifica cuáles"
+                            pattern="^(?!\s*$).+" (blur)="markFormAsTouched()">
+                        <span class="error"
+                            *ngIf="fichaAnimalForm.controls['necesidadesEspecialesTexto']?.errors?.['pattern'] && fichaAnimalForm.controls['necesidadesEspecialesTexto'].touched">El
+                            campo no puede estar vacío.</span>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="radios">
+                <div class="form-group">
+                    <p class="pregunta">Especie:</p>
+                    <div class="radio-group">
+                        <label for="perro"><input id="perro" type="radio" name="especie" value="perro"
+                                [(ngModel)]="fichaNueva.especie" (blur)="markFormAsTouched()"
+                                required><span>Perro</span></label>
+                        <label for="gato"><input id="gato" type="radio" name="especie" value="gato"
+                                [(ngModel)]="fichaNueva.especie" (blur)="markFormAsTouched()"
+                                required><span>Gato</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['especie']?.errors?.['required'] && fichaAnimalForm.controls['especie'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pregunta">Actividad:</p>
+                    <div class="radio-group">
+                        <label for="alta"><input id="alta" type="radio" name="actividad" value="alta"
+                                [(ngModel)]="fichaNueva.actividad" (blur)="markFormAsTouched()"
+                                required><span>Alta</span></label>
+                        <label for="moderada"><input id="moderada" type="radio" name="actividad" value="moderada"
+                                [(ngModel)]="fichaNueva.actividad" (blur)="markFormAsTouched()"
+                                required><span>Moderada</span></label>
+                        <label for="baja"><input id="baja" type="radio" name="actividad" value="baja"
+                                [(ngModel)]="fichaNueva.actividad" (blur)="markFormAsTouched()"
+                                required><span>Baja</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['actividad']?.errors?.['required'] && fichaAnimalForm.controls['actividad'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pregunta">Sexo:</p>
+                    <div class="radio-group">
+                        <label for="macho"><input id="macho" type="radio" name="sexo" value="macho"
+                                [(ngModel)]="fichaNueva.sexo" (blur)="markFormAsTouched()"
+                                required><span>Macho</span></label>
+                        <label for="hembra"><input id="hembra" type="radio" name="sexo" value="hembra"
+                                [(ngModel)]="fichaNueva.sexo" (blur)="markFormAsTouched()"
+                                required><span>Hembra</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['sexo']?.errors?.['required'] && fichaAnimalForm.controls['sexo'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+                <div class="form-group">
+                    <p class="pregunta">Tamaño:</p>
+                    <div class="radio-group">
+                        <label for="pequeño"><input id="pequeño" type="radio" name="size" value="pequeño"
+                                [(ngModel)]="fichaNueva.size" (blur)="markFormAsTouched()"
+                                required><span>Pequeño</span></label>
+                        <label for="mediano"><input id="mediano" type="radio" name="size" value="mediano"
+                                [(ngModel)]="fichaNueva.size" (blur)="markFormAsTouched()"
+                                required><span>Mediano</span></label>
+                        <label for="grande"><input id="grande" type="radio" name="size" value="grande"
+                                [(ngModel)]="fichaNueva.size" (blur)="markFormAsTouched()"
+                                required><span>Grande</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['size']?.errors?.['required'] && fichaAnimalForm.controls['size'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pregunta">¿Necesita licencia?</p>
+                    <div class="radio-group">
+                        <label for="licenciaSi"><input id="licenciaSi" type="radio" name="licencia" [value]="true"
+                                [(ngModel)]="fichaNueva.licencia" (blur)="markFormAsTouched()"
+                                required><span>Sí</span></label>
+                        <label for="licenciaNo"><input id="licenciaNo" type="radio" name="licencia" [value]="false"
+                                [(ngModel)]="fichaNueva.licencia" (blur)="markFormAsTouched()"
+                                required><span>No</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['licencia']?.errors?.['required'] && fichaAnimalForm.controls['licencia'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pregunta">¿Urgen padrinos?</p>
+                    <div class="radio-group">
+                        <label for="padrinosSi"><input id="padrinosSi" type="radio" name="necesitaPadrinos"
+                                [(ngModel)]="fichaNueva.necesitaPadrinos" [value]="true" (blur)="markFormAsTouched()"
+                                required><span>Sí</span></label>
+                        <label for="padrinosNo"><input id="padrinosNo" type="radio" name="necesitaPadrinos"
+                                [value]="false" [(ngModel)]="fichaNueva.necesitaPadrinos" (blur)="markFormAsTouched()"
+                                required><span>No</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['necesitaPadrinos']?.errors?.['required'] && fichaAnimalForm.controls['necesitaPadrinos'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pregunta">¿Disponible para adoptar?</p>
+                    <div class="radio-group">
+                        <label for="familiaSi"><input id="familiaSi" type="radio" name="necesitaFamilia" [value]="true"
+                                [(ngModel)]="fichaNueva.necesitaFamilia" (blur)="markFormAsTouched()"
+                                required><span>Sí</span></label>
+                        <label for="familiaNo"><input id="familiaNo" type="radio" name="necesitaFamilia" [value]="false"
+                                [(ngModel)]="fichaNueva.necesitaFamilia" (blur)="markFormAsTouched()"
+                                required><span>No</span></label>
+                    </div>
+                    <span class="error"
+                        *ngIf="fichaAnimalForm.controls['necesitaFamilia']?.errors?.['required'] && fichaAnimalForm.controls['necesitaFamilia'].touched">Debes
+                        marcar una opción.</span>
+                </div>
+
+            </div>
+
+            <div class="fotos">
+
+                <p>Foto principal:</p>
+                <input type="file" id="fotoPrincipal" name="fotoPrincipal" hidden accept="image/*"
+                    (change)="subirFotoPrincipal($event)" (blur)="markFormAsTouched()">
+                <label for="fotoPrincipal" class="boton-subir-fotos">Seleccionar Fotos</label>
+
+                <div class="preview-nuevas">
+                    <app-preview-img
+                        [imageSrc]="fichaNueva.fotoPrincipal.startsWith('imgs/') ? urlServidorImgs + fichaNueva.fotoPrincipal : fichaNueva.fotoPrincipal">
+                    </app-preview-img>
+                </div>
+
+                <p>Fotos que se mostrarán:</p>
+                <input type="file" id="fotos" name="fotos" multiple hidden accept="image/*"
+                    (change)="subirFotos($event)" (blur)="markFormAsTouched()">
+                <label for="fotos" class="boton-subir-fotos">Seleccionar Fotos</label>
+
+                <div class="preview-nuevas">
+                    <ng-container *ngFor="let imageSrc of fotos; let i = index">
+                        <app-preview-img *ngIf="imageSrc !== fichaNueva.fotoPrincipal"
+                            [imageSrc]="imageSrc.startsWith('imgs/') ? urlServidorImgs + imageSrc : imageSrc"
+                            (eliminar)="eliminarImagen(i)">
+                        </app-preview-img>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div class="descripcion form-group">
+                <label for="descripcion">Descripcion</label>
+                <textarea name="descripcion" id="descripcion" rows="4" [(ngModel)]="fichaNueva.descripcion"
+                    (blur)="markFormAsTouched()" pattern="^(?!\s*$)[\s\S]+" required></textarea>
+                <span class="error"
+                    *ngIf="fichaAnimalForm.controls['descripcion']?.errors?.['required'] && fichaAnimalForm.controls['descripcion'].touched">Debes
+                    añadir una descripción.</span>
+            </div>
+            <div class="botones">
+                <a [routerLink]="['/admin/dashboard']" class="cancelar">Cancelar</a>
+                <button class="aceptar" *ngIf="animal">Guardar Cambios</button>
+                <button class="aceptar" *ngIf="!animal">Añadir Animal</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="proceso-terminado" *ngIf="procesoAddEnd || procesoEditEnd">
+        <img src="imgs/tick.png" alt="">
+        <h4>El animal se ha guardado correctamente</h4>
+        <div class="botones" *ngIf="procesoAddEnd">
+            <a [routerLink]="['/admin/nueva-new']" [queryParams]="{ animalId: animal?.id }" class="aceptar">Añade su
+                primera New</a>
+
+        </div>
+        <div class="botones" *ngIf="procesoEditEnd">
+            <a (click)="resetearPaginaEdicion()" class="aceptar">Editar otro animal</a>
+            <a [routerLink]="['/admin/dashboard']" class="cancelar">Volver al Panel de Control</a>
+        </div>
+    </div>
+</div>

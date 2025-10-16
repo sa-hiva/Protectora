@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="grid-cards">
+    <!-- Se recorre un array de índices de 0 a cardsPerPage-1 -->
+    <ng-container *ngFor="let i of getIndexArray()">
+      <!-- Se muestra la tarjeta si existe en la posición i del array paginado -->
+      <ng-container *ngIf="paginatedAnimales[i]; else emptyCard">
+        <app-admin-padrino-card [padrino]="paginatedAnimales[i]"></app-admin-padrino-card>
+      </ng-container>
+      <!-- Plantilla para el espacio vacío -->
+      <ng-template #emptyCard>
+        <div class="empty-card">
+          <!-- Aquí puedes dejarlo vacío o incluir algún placeholder visual -->
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+
+  <div class="pagination-controls">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">Anterior</button>
+    <span>Página {{ currentPage }} de {{ totalPages() }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages()">Siguiente</button>
+  </div>
+</div>

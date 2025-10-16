@@ -1,0 +1,27 @@
+
+#container-perfil-padrino { 
+    position:absolute;
+    top: -9999px;
+    padding: 1.5rem 1.5rem 0 1.5rem;
+    background-color: #E9E2DB;
+    border-radius: 15px;
+      display: grid;
+    place-items: center;
+    width: fit-content;
+    min-width: 880px;
+}
+
+/* CONTENIDO DEL PERFIL PADRINO */
+
+#perfil-padrino{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+    padding: 1.5rem;
+
+} 
+
+

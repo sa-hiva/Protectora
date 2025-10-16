@@ -1,0 +1,10 @@
+<div class="card-title">
+    <h2>{{animal.nombre}}</h2>
+    <img class="gender" *ngIf="animal.sexo==='macho'" src="imgs\sexo-macho.png" alt="macho">
+    <img class="gender" *ngIf="animal.sexo==='hembra'" src="imgs\sexo-hembra.png" alt="hembra">
+</div>
+<div id="detalle-card">
+    <app-carrusel [fotos]="animal.fotos"></app-carrusel>
+    <app-about [animal]="animal"></app-about>
+</div>
+

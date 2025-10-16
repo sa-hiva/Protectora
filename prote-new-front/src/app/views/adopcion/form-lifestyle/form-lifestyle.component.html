@@ -1,0 +1,83 @@
+<div id="estilo-vida" *ngIf="estiloVidaForm" [formGroup]="estiloVidaForm">
+    <!-- Estilo de vida -->
+    <div class="form-group">
+        <label class="pregunta" for="estiloVida">Estilo de vida:</label>
+        <div class="radio-group">
+            <label for="activo">
+                <input id="activo" type="radio" formControlName="estiloVida" value="Activo" required />
+                <div class="custom-radio">
+                    <span>🚵‍♂️</span>
+                    <p>Activo</p>
+                </div>
+            </label>
+            <label for="equilibrado">
+                <input id="equilibrado" type="radio" formControlName="estiloVida" value="Equilibrado" required />
+                <div class="custom-radio">
+                    <span>🧘‍♀️</span>
+                    <p>Equilibrado</p>
+                </div>
+            </label>
+            <label for="sedentario">
+                <input id="sedentario" type="radio" formControlName="estiloVida" value="Sedentario" required />
+                <div class="custom-radio">
+                    <span>🛌</span>
+                    <p>Sedentario</p>
+                </div>
+            </label>
+        </div>
+        <span class="error" *ngIf="estiloVidaForm.controls['estiloVida']?.errors?.['required'] && estiloVidaForm.controls['estiloVida'].touched">
+            Debes seleccionar un estilo de vida.
+        </span>
+    </div>
+
+    <div class="double-display">
+        <!-- ¿Cuántas horas estaría el animal sólo al día? -->
+        <div class="form-group">
+            <label class="pregunta" for="horasSolo">¿Cuántas horas estaría el animal sólo al día?</label>
+            <div class="number-picker">
+                <button type="button" class="btn decrement" (click)="setHorasSolo(-1)">-</button>
+                <div class="number">{{estiloVidaForm.get('horasSolo')?.value}}</div>
+                <button type="button" class="btn increment" (click)="setHorasSolo(+1)">+</button>
+            </div>
+            <span class="error" *ngIf="estiloVidaForm.controls['horasSolo']?.errors?.['required'] && estiloVidaForm.controls['horasSolo'].touched">
+                Este campo es obligatorio.
+            </span>
+            <span class="error" *ngIf="estiloVidaForm.controls['horasSolo']?.errors?.['min'] && estiloVidaForm.controls['horasSolo'].touched">
+                El número de horas no puede ser menor a 0.
+            </span>
+            <span class="error" *ngIf="estiloVidaForm.controls['horasSolo']?.errors?.['max'] && estiloVidaForm.controls['horasSolo'].touched">
+                El número de horas no puede ser mayor a 24.
+            </span>
+        </div>
+
+        <!-- ¿Sueles viajar en vacaciones? -->
+        <div class="form-group sino">
+            <label for="vacaciones" class="pregunta">¿Sueles viajar en vacaciones?</label>
+            <div class="radio-group">
+                <label for="vacaciones-si">
+                    <input id="vacaciones-si" class="radio-sino" type="radio" formControlName="vacaciones" value="si" required />
+                    <span>Sí</span>
+                </label>
+                <label for="vacaciones-no">
+                    <input id="vacaciones-no" class="radio-sino" type="radio" formControlName="vacaciones" value="no" required />
+                    <span>No</span>
+                </label>
+            </div>
+            <span class="error" *ngIf="estiloVidaForm.controls['vacaciones']?.errors?.['required'] && estiloVidaForm.controls['vacaciones'].touched">
+                Debes seleccionar una opción.
+            </span>
+        </div>
+    </div>
+
+    <!-- ¿Qué harías con el animal en ese caso? -->
+    <div class="form-group full-width">
+        <label class="pregunta" for="vacacionesExplicacion">¿Qué harías con el animal en ese caso?</label>
+        <input id="vacacionesExplicacion" class="horizontal-text" type="text" formControlName="vacacionesExplicacion" required />
+        <span class="error" *ngIf="estiloVidaForm.controls['vacacionesExplicacion']?.errors?.['required'] && estiloVidaForm.controls['vacacionesExplicacion'].touched">
+            Este campo es obligatorio.
+        </span>
+        <span class="error" *ngIf="estiloVidaForm.controls['vacacionesExplicacion']?.errors?.['pattern'] && estiloVidaForm.controls['vacacionesExplicacion'].touched">
+            No puedes dejar este campo vacío.
+        </span>
+    </div>
+</div>

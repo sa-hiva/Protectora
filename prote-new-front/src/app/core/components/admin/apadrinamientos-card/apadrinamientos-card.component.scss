@@ -1,0 +1,27 @@
+.card-container{
+    background-color: white;
+    padding: 1rem 3rem 1rem 1rem;
+    border-radius: 1rem;
+    display: flex;
+    place-items: center;
+    cursor: pointer;
+    transition: all .3s ease;
+    justify-self: stretch;
+    height: 120px;
+}
+
+.card-container:hover{
+    scale: 1.06;
+    box-shadow: var(--shadow);
+}
+
+img{
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.card-text{
+    margin-left: 1rem;
+}

@@ -1,0 +1,61 @@
+<div id="preguntas-separador" *ngIf="referencia">
+    <div id="preguntas">
+        <div class="pregunta">
+            <h3>¿Qué haría {{solicitud.nombre}} con el animal al irse de viaje?</h3>
+            <p>{{solicitud.vacacionesTexto}}</p>
+        </div>
+        <div class="pregunta gris">
+            <h3>¿Cual es la experiencia previa de {{solicitud.nombre}} con animales?</h3>
+            <p>{{solicitud.experiencia}}</p>
+        </div>
+        <div class="pregunta ">
+            <h3>¿Porque {{solicitud.nombre}} quiere adoptar?</h3>
+            <p>{{solicitud.motivo}}</p>
+        </div>
+        <div class="pregunta gris">
+            <h3>Comentarios:</h3>
+            <p>{{ solicitud.comentarios ? solicitud.comentarios : 'El usuario no ha escrito comentario' }}</p>
+        </div>
+    </div>
+    <div class="preguntas-radios">
+        <div class="datos">
+            <h3>Datos del usuario</h3>
+            <h4>Nombre:<span>{{solicitud.nombre}}</span></h4>
+            <h4>Apellidos:<span>{{solicitud.apellidos}}</span></h4>
+            <h4 [ngClass]="{'safe': referencia.adoptadoAntes , 'warning': reincidente ,'danger': referencia.animalDenegadoAntes}">Email:<span>{{solicitud.email}}</span></h4>
+            <h4 class="safe" *ngIf="referencia.adoptadoAntes"><span>Esta persona ya adoptó con nosotros antes</span></h4>
+            <h4 class="warning" *ngIf="reincidente"><span>Esta persona tiene {{solicitudesActivas}} solicitudes activas ahora mismo</span></h4>
+            <h4 class="danger" *ngIf="referencia.animalDenegadoAntes"><span>Esta persona ya intentó adoptar a este animal y fue rechazada</span></h4>
+            <h4>Teléfono:<span>{{solicitud.telefono}}</span></h4>
+            <h4>Dirección:<span>{{solicitud.direccion}}</span></h4>
+            <h4>Localidad:<span>{{solicitud.localidad}}</span></h4>
+            <h4>Código postal:<span>{{solicitud.codigoPostal}}</span></h4>
+            <h4>Provincia:<span>{{solicitud.provincia}}</span></h4>
+        </div>
+
+        <div class="datos">
+            <h3>Datos de vivienda</h3>
+            <h4>Tipo vivienda:<span>{{solicitud.vivienda}}</span></h4>
+            <h4>Propiedad:<span>{{solicitud.propietario}}</span></h4>
+            <h4 [ngClass]="{'warning' : solicitud.dependiente}" >Dependientes: <span>{{ solicitud.dependiente ? 'Sí ⚠️' : 'No' }}</span></h4>
+            <h4 [ngClass]="{'warning': solicitud.alergias}">Alergias: <span>{{solicitud.alergias ? 'Sí ⚠️' : 'No' }}</span></h4>
+            <h4 [ngClass]="{'warning': solicitud.destinatario !== 'Solicitante'}">Para: <span>{{ solicitud.destinatario !== 'Solicitante' ? solicitud.destinatario + ' ⚠️' : solicitud.destinatario }}</span></h4>
+            <h4>Nº residentes:<span>{{solicitud.habitantes}}</span></h4>
+        </div>
+
+        <div class="datos">
+            <h3>Datos estilo de vida</h3>
+            <h4 [ngClass]="{'danger': solicitud.lifeStyle === 'Sedentario'}">Actividad: <span>{{ solicitud.lifeStyle === 'Sedentario' ? solicitud.lifeStyle + ' 📛' : solicitud.lifeStyle }}</span></h4>
+            <h4 [ngClass]="avisoNumero(solicitud.horasSolo)">Horas solo: <span>  {{ solicitud.horasSolo }}  {{ iconoNumero(solicitud.horasSolo) }}</span></h4>
+            
+            <h4 [ngClass]="{'warning': solicitud.vacaciones}">Viaja habitualmente:<span>{{solicitud.vacaciones  ? 'Sí ⚠️' : 'No' }}</span></h4>
+        </div>
+
+        <div class="datos">
+            <h3>Datos experiencia</h3>
+            <h4 [ngClass]="{'warning': solicitud.animalesAhora}" >Tiene animales:<span>{{solicitud.animalesAhora  ? 'Sí ⚠️' : 'No' }}</span></h4>
+            <h4 [ngClass]="{'warning': solicitud.animalesAntes === false}">Ha tenido animales:<span>{{solicitud.animalesAntes  ? 'Sí' : 'No ⚠️' }}</span></h4>
+        </div>
+    </div>
+</div>
+<div class="espacio-inferior"></div>

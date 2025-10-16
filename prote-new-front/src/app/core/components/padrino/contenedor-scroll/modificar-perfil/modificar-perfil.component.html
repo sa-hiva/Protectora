@@ -1,0 +1,117 @@
+<form class="info-padrino" *ngIf="padrino" (ngSubmit)="enviarFormulario(formModificarPerfil)"
+  #formModificarPerfil="ngForm">
+  <div class="contenedor-imagen" (click)="abrirModalAvatares()" (keydown.enter)="abrirModalAvatares() ">
+    <img class="avatar" [src]="urlServidorImgs + avatarForm" alt="Avatar">
+    <div class="modificar-imagen-icon-container">
+      <img src="imgs/editar-icon.png" alt="Editar icon">
+    </div>
+  </div>
+
+  <app-modal-avatares *ngIf="mostrarModal" [padrino]="padrino" (avatarSeleccionado)="seleccionarAvatar($event)"
+    (cerrar)="cerrarModalAvatares()"></app-modal-avatares>
+
+  <div class="form-campos">
+    <div class="form-group">
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" name="nombre" placeholder="Nombre" [(ngModel)]="nombreForm" #nombreRef="ngModel"
+        required>
+      <div *ngIf="nombreRef.invalid && nombreRef.touched" class="error">
+        El nombre es obligatorio.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="apellidos">Apellidos:</label>
+      <input id="apellidos" type="text" name="apellidos" placeholder="Apellidos" [(ngModel)]="apellidosForm"
+        #apellidosRef="ngModel" required>
+      <div *ngIf="apellidosRef.invalid && apellidosRef.touched" class="error">
+        Los apellidos son obligatorios.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="alias">Alias:</label>
+      <input id="alias" type="text" name="alias" placeholder="Alias" [(ngModel)]="aliasForm" #aliasRef="ngModel"
+        required>
+      <div *ngIf="aliasRef.invalid && aliasRef.touched" class="error">
+        El alias es obligatorio.
+      </div>
+      <div class="error" *ngIf="errorAlias && aliasForm !== padrino.alias">
+        {{errorAlias}}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input id="email" type="email" name="email" placeholder="Email" [(ngModel)]="emailForm" #emailRef="ngModel"
+        required email>
+      <div *ngIf="emailRef.invalid && emailRef.touched" class="error">
+        El email es obligatorio y debe tener formato válido.
+      </div>
+      <div class="error" *ngIf="errorEmail && emailForm !== padrino.email">
+        {{errorEmail}}
+      </div>
+    </div>
+
+
+  </div>
+  <div class="form-group">
+    <button class="modificar" type="submit">Modificar</button>
+  </div>
+
+  <div class="nota-pie"><img src="imgs/huella.png" alt="huella pequeña icon" class="imagen-nota-pie"><span
+      class="texto-nota-pie">Recuerda que sólo la imagen y el alias serán visibles públicamente.</span></div>
+
+  <button type="button" id="eliminar-cuenta" (click)="abrirModalEliminar()">Eliminar cuenta</button>
+</form>
+
+
+<div class="modal" *ngIf="abrirModalConfirmacion">
+  <div class="modal-content">
+    <h4>Se han guardado los cambios</h4>
+    <img src="/imgs/perro.png" alt="">
+  </div>
+</div>
+
+
+<div class="contenedor-form" *ngIf="mostrarModalCodigo">
+  <div class="contenido-form">
+    <div class="email-form">
+      <h2>Comprueba tu email</h2>
+      <label for="">Introduce el código de 6 dígitos que hemos enviado a tu nuevo correo</label>
+      <div class="codigo-inputs">
+        <input type="text" maxlength="1" *ngFor="let campo of codigoArray; let i = index; trackBy: trackByFn"
+          [(ngModel)]="codigoArray[i]" (input)="moverAlSiguiente(i, $event)" (keydown)="teclaPresionada(i, $event)"
+          (paste)="manejarPegado($event)" class="codigo-casilla" />
+      </div>
+
+      <div class="email-form" *ngIf="errorCodigoAcceso">
+        <p class="error">El código de acceso es incorrecto. Por favor, verifica tu correo electrónico y vuelve a
+          intentarlo.</p>
+      </div>
+
+      <button class="aceptar" (click)="confirmarCodigoAcceso()"
+        (keyup.enter)="confirmarCodigoAcceso()">Confirmar</button>
+      <button type="button" class="cancelar" (click)="cerrarModalCodigo()">Cancelar</button>
+
+      <div>
+        <p class="reenviar" tabindex="0" [class.disabled]="contador > 0" (click)="reenviarCodigo()"
+          (keydown.enter)="reenviarCodigo()">
+          Reenviar Código
+          <span *ngIf="contador > 0"> ({{ contador }}s)</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-eliminar" *ngIf="mostrarModalEliminar">
+  <div class="modal-content-eliminar">
+    <h4>¿Estás seguro de que quieres eliminar tu cuenta?</h4>
+    <p>Esta acción no se puede deshacer.</p>
+    <div class="botones-eliminar">
+      <button class="boton-eliminar" (click)="confirmarEliminarPadrino()">Eliminar</button>
+      <button (click)="mostrarModalEliminar = false">Cancelar</button>
+    </div>
+  </div>
+</div>

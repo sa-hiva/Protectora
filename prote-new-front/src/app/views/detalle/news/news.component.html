@@ -1,0 +1,11 @@
+<h2 *ngIf="animal.especie === 'perro'" class="titulo-news">🐶 {{animal.nombre}} News</h2>
+<h2 *ngIf="animal.especie === 'gato'" class="titulo-news">😺 {{animal.nombre}} News</h2>
+
+<div id="news-container">
+    <!-- Si hay noticias, las mostramos -->
+    <app-new-card class="news-card" *ngFor="let new of news; let i = index" [new]="new" [last]="i === news.length - 1"></app-new-card>
+    <!-- Si no hay noticias, mostramos un mensaje alternativo -->
+    <div *ngIf="news.length === 0" class="no-news-message">
+        No hay noticias disponibles para este animal en este momento.
+    </div>
+</div>

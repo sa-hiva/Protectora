@@ -1,0 +1,189 @@
+/* ========================================
+   CONTENEDOR DE NAVEGACIÓN / PERFIL PADRINO
+======================================== */
+.contenedor-form {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+.contenido-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow);
+  width: fit-content;
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-color: white;
+  border-radius: 1rem;
+  min-width: 350px;
+  max-width: 500px;
+}
+
+/* ========================================
+   CONTENIDO DE SELECCIÓN Y TEXTOS DE LOGIN
+======================================== */
+#contenido-seleccion {
+  min-width: 1100px;
+}
+
+.login-text h1 {
+  font-weight: 600;
+  color: var(--text-color);
+}
+.login-text p {
+  margin-top: 0.5rem;
+  color: var(--texto-gris);
+}
+
+#formulario {
+  margin-top: 2rem;
+}
+
+/* ========================================
+   BOTONES Y ESTILOS DE ACCIÓN
+======================================== */
+.botones {
+  margin-top: 1rem;
+  display: flex;
+  gap: 2rem;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.aceptar {
+  padding: 0.6rem;
+  background-color: var(--secondary-color);
+  color: var(--background-color);
+  font-weight: 600;
+  border-radius: 1rem;
+  transition: background 0.3s ease;
+  margin-top: 1rem;
+}
+.aceptar:hover {
+  background-color: var(--accent-color);
+}
+
+.cancelar {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  font-weight: 500;
+}
+
+/* ========================================
+   FORMULARIO DE EMAIL
+======================================== */
+#email {
+  margin-top: 0.5rem;
+}
+.email-form {
+  display: flex;
+  flex-direction: column;
+}
+.email-form label {
+  margin-top: 2rem;
+  text-align: left;
+}
+.email-form input {
+  margin: 0.25em 0;
+  padding: 0.75em;
+  border-radius: 7px;
+  border: 1px solid #6a6a6a5d;
+}
+.email-form p {
+  margin-top: 2rem;
+  color: var(--texto-gris);
+}
+.email-form a {
+  color: var(--secondary-color);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.email-form a:hover {
+  color: var(--accent-color);
+}
+
+/* ========================================
+   CÓDIGO / INPUTS
+======================================== */
+.codigo-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+.codigo-casilla {
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  text-align: center;
+  border: 1px solid var(--texto-gris);
+  border-radius: 0.5rem;
+}
+
+/* ========================================
+   REENVÍO DE EMAIL
+======================================== */
+.reenviar {
+  color: blue;
+  cursor: pointer;
+  width: fit-content;
+  margin: 1rem auto 0;
+  transition: text-decoration 0.3s ease;
+}
+.reenviar:hover {
+  text-decoration: underline;
+}
+.reenviar.disabled,
+.reenviar.disabled:hover {
+  color: gray;
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+/* ========================================
+   MEDIA QUERIES
+======================================== */
+
+/* Hasta 950px */
+@media screen and (max-width: 950px) {
+  .login-text h1 {
+    font-size: 24px;
+  }
+  .contenido-form {
+    width: 90%;
+    padding: 2rem 1.5rem;
+    min-width: 300px;
+    max-width: 400px;
+  }
+}
+
+/* Hasta 680px */
+@media screen and (max-width: 680px) {
+  .email-form label {
+    margin-top: 0.5rem;
+    text-align: left;
+  }
+  #formulario {
+    margin-top: 0;
+  }
+  
+  .login-text p {
+    font-size: 14px;
+    margin-top: 0.5rem;
+    color: var(--texto-gris);
+  }
+  .codigo-casilla {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

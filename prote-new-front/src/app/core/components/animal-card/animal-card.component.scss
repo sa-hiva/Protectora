@@ -1,0 +1,101 @@
+.animal-card{
+     /* Reestablece el botón a un estilo más personalizado para tu tarjeta */
+  display: block; /* o inline-block, según tu diseño */
+  padding: 0; /* o el padding que requieras */
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--border-radius);
+}
+
+.img-container {
+    border-radius: 1rem;
+    position: relative;
+    min-width: 300px;
+    max-width: 326px;
+    height: 326px;
+    overflow: hidden;
+    transition: all .3s ease;
+    cursor: pointer;
+    /* oculta cualquier parte que se salga */
+}
+
+.img-container:hover {
+    scale: 1.03;
+    box-shadow: var(--mini-shadow);
+}
+
+
+.img-container>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    position: absolute;
+    padding: 1rem;
+    bottom: 0;
+}
+
+.animal-info {
+    display: flex;
+    border-radius: 50rem;
+    padding: .2rem 1rem;
+    background-color: white;
+}
+
+.animal-info p {
+    margin-left: 2rem;
+}
+
+.icon-container {
+    display: flex;
+    background-color: white;
+    border-radius: 50%;
+    padding: .2rem;
+}
+
+.adoptado {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    height: 1px;
+    width: 1px;
+    transform: rotate(90deg) translateX(-80px);
+    border-top: 140px solid var(--secondary-color);
+    border-left: 20px solid var(--secondary-color);
+    border-right: 20px solid var(--secondary-color);
+    border-bottom: 20px solid transparent;
+    font-weight: 600;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adoptado p {
+    font-size: 14px;
+    transform: rotate(-90deg) translate(45px);
+}
+
+@media screen and (max-width: 1750px) {
+    .img-container {
+        min-width: 300px;
+        max-width: 360px;
+    }
+
+}
+
+@media screen and (max-width: 1460px) {
+    .img-container {
+        min-width: 300px;
+        max-width: 300px;
+    }
+
+}

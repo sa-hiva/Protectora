@@ -1,0 +1,8 @@
+<article *ngIf="new" [ngClass]="{last}">
+    <div class="noticia-header">
+        <div class="fecha-noticia">{{new.fecha | date: 'dd-MM-yyyy'}}</div>
+        <div class="titulo-noticia">{{new.titular}}</div>
+    </div>
+    <p class="noticia-content">{{new.texto}}</p>
+</article>
+

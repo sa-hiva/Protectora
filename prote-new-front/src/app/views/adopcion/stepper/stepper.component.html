@@ -1,0 +1,41 @@
+<div class="steps-container">
+    
+
+    <button type="button" class="step enabled" (click)="goToStep(1)">
+        <div class="step-icon">
+            <img class="step-paw" src="imgs/patitaNaranja.svg" alt="">
+            <span class="step-number">1</span>
+        </div>
+        <p class="step-text">Datos personales</p>
+    </button>
+    <span class="step-line" [ngClass]="{ 'active': currentStep > 1 }"></span>
+
+    <button type="button" class="step" [ngClass]="{ 'enabled': currentStep >= 2 }" (click)="goToStep(2)">
+        <div class="step-icon">
+            <img *ngIf="currentStep >= 2" class="step-paw" src="imgs/patitaNaranja.svg" alt="">
+            <img *ngIf="currentStep < 2" class="step-paw" src="imgs/patita.svg" alt="">
+            <span class="step-number">2</span>
+        </div>
+        <p class="step-text">Vivienda</p>
+    </button>
+    <span class="step-line" [ngClass]="{ 'active': currentStep > 2 }"></span>
+
+    <button type="button" class="step" [ngClass]="{ 'enabled': currentStep >= 3 }" (click)="goToStep(3)">
+        <div class="step-icon">
+            <img *ngIf="currentStep >= 3" class="step-paw" src="imgs/patitaNaranja.svg" alt="">
+            <img *ngIf="currentStep < 3" class="step-paw" src="imgs/patita.svg" alt="">
+            <span class="step-number">3</span>
+        </div>
+        <p class="step-text">Estilo de Vida</p>
+    </button>
+    <span class="step-line" [ngClass]="{ 'active': currentStep > 3 }"></span>
+
+    <button type="button" class="step" >
+        <div class="step-icon">
+            <img *ngIf="currentStep >= 4" class="step-paw" src="imgs/patitaNaranja.svg" alt="">
+            <img *ngIf="currentStep < 4" class="step-paw" src="imgs/patita.svg" alt="">
+            <span class="step-number">4</span>
+        </div>
+        <p class="step-text">Experiencia</p>
+    </button>
+</div>

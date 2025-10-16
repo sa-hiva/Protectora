@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"></meta>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
+    <title>Solicitud de Adopción</title>
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+
+.align-left{
+    text-align: left;
+}
+
+.align-right{
+    text-align: right;
+}
+
+#header{
+    margin: 0;
+    min-width: 100%;
+    padding: 0 1rem;
+}
+
+
+#logo{
+    max-height: 50px;
+}
+
+#info-header{
+    font-size: 10px;
+    color: #848484;
+}
+
+       h1{
+    padding: 1rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+}
+
+.mainTable{
+    margin: 1rem;
+    width: 97%;
+    border-collapse: collapse;
+    padding: 0 0.5rem;
+}
+
+
+.tableTitle th{
+    padding: 1.5rem;
+}
+
+.tableContent th, td{
+    font-size: 12px;
+    padding: 0.75rem 0.5rem;
+    width:16.66666666666666%;
+}
+
+
+
+.mainTable tr:nth-child(even){
+    background-color: #F5F5F5;
+}
+
+.mainTable tr.tableTitle{
+    background-color: #d7d7d7; 
+    text-align: center;
+    font-size: 16px;
+    border-bottom: px solid black;
+}
+
+.nota{
+color:#444444;
+}
+    </style>
+</head>
+
+<body>
+        <table id="header">
+        <tr>
+            <td class="align-left"><img id="logo" src="https://i.ibb.co/Xr8NQk2d/logo.png" alt="logo de Los olvidados"/></td>
+            <td></td>
+            <td colspan="2" class="align-right"><div id="info-header">
+                <p>Asociación Protectora Los Olvidados</p>
+                <p>losolvidados.protectora@gmail.com</p>
+                <p>600 301 970</p>
+                <p>Vitoria</p>
+            </div></td>
+        </tr>
+        
+    </table>
+
+     <main>
+        <h1>Solicitud de Adopción de ${solicitud.nombreAnimal}</h1>
+
+        <table class="mainTable">
+            <tbody>
+
+                <tr class="tableTitle">
+                    <th colspan="6">Información de la solicitud</th>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="2"> Número de solicitud:</th>
+                    <td>${solicitud.numeroSolicitud}</td>
+                    <th colspan="2">Fecha de solicitud:</th>
+                    <td>${fechaFormateada}</td>
+                </tr>
+
+                <!-- Bloque 1 -->
+                <tr class="tableTitle">
+                    <th colspan="6">Información Personal</th>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th> Nombre:</th>
+                    <td colspan="2">${solicitud.nombre}</td>
+                    <th>Email:</th>
+                    <td colspan="2">${solicitud.email}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th>Apellidos:</th>
+                    <td colspan="2">${solicitud.apellidos}</td>
+                    <th>Teléfono:</th>
+                    <td colspan="2">${solicitud.telefono}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th>Dirección:</th>
+                    <td colspan="5">${solicitud.direccion}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th>Código Postal:</th>
+                    <td>${solicitud.codigoPostal}</td>
+                    <th>Localidad:</th>
+                    <td>${solicitud.localidad}</td>
+                    <th>Provincia:</th>
+                    <td>${solicitud.provincia}</td>
+                </tr>
+
+
+                <!-- Bloque 2 -->
+                <tr class="tableTitle">
+                    <th colspan="6">Acerca de la vivienda</th>
+                </tr>
+
+                <tr class="tableContent align-left">
+                    <th colspan="2">Tipo de vivienda:</th>
+                    <td>${solicitud.vivienda}</td>
+                    <th colspan="2">Propietario de la vivienda:</th>
+                    <td>${solicitud.propietario}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="2">Número de convivientes:</th>
+                    <td>${solicitud.habitantes}</td>
+                    <th colspan="2">Destinatario del animal: </th>
+                    <td>${solicitud.destinatario}</td>
+
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="2">¿Hay menores o personas dependientes?</th>
+                    <td>
+                        #if($solicitud.dependiente == true)
+                        Sí
+                        #else
+                        No
+                        #end</td>
+                    <th colspan="2">¿Hay personas con alergias?</th>
+                    <td>
+                        #if($solicitud.alergias == true)
+                        Sí
+                        #else
+                        No
+                        #end
+                    </td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <td colspan="6" class="nota">Nota: si su vivienda es de alquiler o una vivienda familiar, se le
+                        pedirá en etapas futuras que demuestre que el dueño de la misma está de acuerdo con que la
+                        adopción del animal se lleve a cabo.</td>
+                </tr>
+
+
+                <!-- Bloque 3 -->
+                <tr class="tableTitle">
+                    <th colspan="6">Sobre el estilo de vida</th>
+                </tr>
+
+                <tr class="tableContent align-left">
+                    <th colspan="2">Estilo de vida:</th>
+                    <td>${solicitud.lifeStyle}</td>
+                    <th colspan="2">Viaja habitualmente:</th>
+                    <td>
+                        #if($solicitud.vacaciones == true)
+                        Sí
+                        #else
+                        No
+                        #end
+                    </td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="3">¿Qué planea hacer con el animal cuando viaje?</th>
+                    <td colspan="3">${solicitud.vacacionesTexto}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="3">¿Cuántas horas estaría el animal solo al día?</th>
+                    <td colspan="3">${solicitud.horasSolo}</td>
+                </tr>
+
+
+                <!-- Bloque 4 -->
+                <tr class="tableTitle">
+                    <th colspan="6">La relación con los animales</th>
+                </tr>
+
+                <tr class="tableContent align-left">
+                    <th colspan="2">¿Ha tenido animales antes?</th>
+                    <td>
+                        #if($solicitud.animalesAntes == true)
+                        Sí
+                        #else
+                        No
+                        #end
+                    </td>
+                    <th colspan="2">¿Tiene animales ahora?</th>
+                    <td>
+                        #if($solicitud.animalesAhora == true)
+                        Sí
+                        #else
+                        No
+                        #end
+                    </td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="2">Experiencia con animales:</th>
+                    <td colspan="4">${solicitud.experiencia}</td>
+                </tr>
+                <tr class="tableContent align-left">
+                    <th colspan="2">Motivación para adoptar:</th>
+                    <td colspan="4">${solicitud.motivo}</td>
+                </tr>
+                #if(!$solicitud.comentarios.isEmpty())
+                <tr class="tableContent align-left">
+                    <th>Comentarios:</th>
+                    <td colspan="5">${solicitud.comentarios}</td>
+                </tr>
+                #end
+
+            </tbody>
+        </table>
+
+    </main>
+</body>
+</html>

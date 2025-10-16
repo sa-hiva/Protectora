@@ -1,0 +1,120 @@
+#principal {
+    display: grid;
+    height: 92vh;
+    place-items: center;
+    background-color: var(--secondary-background-color);
+    grid-template-rows: 1fr auto;
+    background-image: radial-gradient(#BAB1AE 2px, transparent 2px), radial-gradient(#BAB1AE 2px, rgba(229, 229, 247, 0) 2px);
+    background-size: 80px 80px;
+    background-position: 0 0, 40px 40px;
+    margin-top: 8vh;
+}
+
+.container-container {
+    display: flex;
+    box-shadow: var(--shadow);
+    border-radius: 15px;
+    width: fit-content;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s;
+    z-index: 900;
+}
+
+.hamburger {
+    display: none;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    span {
+        display: block;
+        height: 3px;
+        background: var(--text-color);
+        margin: 5px 0;
+        border-radius: 2rem;
+        transition: background .3s;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+
+    #principal {
+        height: unset;
+        padding: 8rem 0;
+        margin-top: 0;
+    }
+
+}
+
+@media screen and (max-width: 820px) {
+
+    .hamburger {
+        display: block;
+        top: 160px;
+        left: 5%;
+    }
+
+    .menu-lateral {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        background: #fafafa;
+        transform: translateX(-100%);
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+        z-index: 950;
+    }
+
+    .menu-lateral.open {
+        transform: translateX(0);
+    }
+
+    .overlay.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+}
+
+@media screen and (max-width: 680px) {
+
+    .hamburger {
+        top: 150px;
+        left: 20px;
+        z-index: 100;
+    }
+
+    #principal {
+        height: unset;
+        padding: 8rem 0;
+        margin-top: 0;
+    }
+
+    #perfil-padrino {
+        height: unset;
+        padding: .5rem;
+    }
+}
+
+/* ⑥ Media Query ≥821px: reset */
+@media (min-width: 821px) {
+    .menu-lateral {
+        position: static !important;
+        transform: none !important;
+    }
+}
+
+/* NAVEGACION PERFIL PADRINO */

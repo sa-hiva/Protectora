@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificación de Apadrinamiento Confirmada</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #2980b9; font-size: 24px; }
+        p, li { font-size: 14px; line-height: 1; }
+        ul li {margin-bottom: 0.5rem;}
+        ul {margin-bottom: 1.5rem;}
+        .highlight { font-weight: bold; color: #2980b9; }
+        .footer { margin-top: 20px; font-size: 14px; color: #777; }
+        .legal { margin-top: 30px; font-size: 12px; color: #555; background-color: #f1f1f1; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Tu apadrinamiento ha sido actualizado! 🐾</h1>
+        <p>Hola {{nombre}},</p>
+        <p>Te confirmamos que hemos procesado correctamente la modificación de tu apadrinamiento de <strong>{{animal}}</strong>.</p>
+        <p>A partir de ahora, el importe mensual será de <strong>{{importe}}€</strong>.</p>
+
+        <h3>Detalles de tu apadrinamiento:</h3>
+        <ul>
+            <li>Animal apadrinado: <strong>{{animal}}</strong></li>
+            <li>Nuevo importe mensual: <span class="highlight">{{importe}}€</span></li>
+            <li>Identificador de apadrinamiento: <span class="highlight">{{identificador}}</span></li>
+        </ul>
+
+        <p>Agradecemos profundamente tu compromiso y tu apoyo continuo. Modificar tu apadrinamiento nos permite seguir brindando una mejor vida a nuestros animales rescatados.</p>
+
+        <p>Si tienes cualquier duda o necesitas más información, puedes contactarnos escribiendo a <a href="mailto:losolvidados.protectora@gmail.com">losolvidados.protectora@gmail.com</a> o llamando al <span class="highlight">600 301 970</span>.</p>
+
+        <p>Gracias de corazón por seguir formando parte de esta gran familia protectora. 💖</p>
+
+        <p>Un abrazo,<br><strong>El equipo de Los Olvidados</strong></p>
+
+        <p class="footer">🐶🐱 Tu apoyo hace la diferencia.</p>
+
+        <!-- Aviso Legal -->
+        <div class="legal">
+            <strong>AVISO LEGAL</strong> - La información contenida en este correo electrónico es para el uso exclusivo de la/s persona/s mencionadas como destinataria/s. 
+            Este correo electrónico y los archivos adjuntos, en su caso, contienen información confidencial y/o protegida legalmente por leyes de propiedad intelectual o por otras leyes. 
+            Este mensaje no constituye ningún compromiso por parte de la persona remitente, salvo que exista expreso pacto en contrario, previo y por escrito entre la persona destinataria y la remitente. 
+            Si usted no es la persona destinataria designada y recibe este mensaje por error, por favor, notifíquelo a la persona remitente con la mayor brevedad posible a la siguiente dirección: 
+            <a href="mailto:losolvidados.protectora@gmail.com">losolvidados.protectora@gmail.com</a> y proceda inmediatamente a su total destrucción. 
+            Así mismo, le informamos de que no debe, directa o indirectamente, usar, distribuir, reproducir, imprimir o copiar, total o parcialmente este mensaje si no es la persona destinataria designada.
+        </div>
+    </div>
+</body>
+</html>

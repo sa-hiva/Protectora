@@ -1,0 +1,147 @@
+<div class="double-display" id="vivienda" *ngIf="viviendaForm" [formGroup]="viviendaForm">
+  <!-- Tipo de vivienda -->
+  <div class="form-group">
+    <label for="pregunta" class="pregunta">Tipo de vivienda:</label>
+    <div class="radio-group">
+      <label>
+        <input id="piso" type="radio" formControlName="tipoVivienda" value="Piso" required />
+        <div class="custom-radio">
+          <span>🏢</span>
+          <p>Piso</p>
+        </div>
+      </label>
+      <label>
+        <input id="casa" type="radio" formControlName="tipoVivienda" value="Casa" required />
+        <div class="custom-radio">
+          <span>🏠</span>
+          <p>Casa</p>
+        </div>
+      </label>
+      <label>
+        <input id="finca" type="radio" formControlName="tipoVivienda" value="Finca" required />
+        <div class="custom-radio">
+          <span>🌳</span>
+          <p>Finca</p>
+        </div>
+      </label>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['tipoVivienda']?.errors?.['required'] && viviendaForm.controls['tipoVivienda'].touched">
+      Debes seleccionar una opción.
+    </span>
+  </div>
+
+  <!-- Propietario -->
+  <div class="form-group">
+    <label for="Propietario" class="pregunta">Propietario:</label>
+    <div class="radio-group">
+      <label for="propia">
+        <input id="propia" type="radio" formControlName="propietarioVivienda" value="Propia" required />
+        <div class="custom-radio">
+          <span>🏘️</span>
+          <p>Propia</p>
+        </div>
+      </label>
+      <label for="alquiler">
+        <input id="alquiler" type="radio" formControlName="propietarioVivienda" value="Alquiler" required />
+        <div class="custom-radio">
+          <span>🔑</span>
+          <p>Alquiler</p>
+        </div>
+      </label>
+      <label for="familiar">
+        <input id="familiar" type="radio" formControlName="propietarioVivienda" value="Familiar" required />
+        <div class="custom-radio">
+          <span>👪</span>
+          <p>Vivienda familiar</p>
+        </div>
+      </label>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['propietarioVivienda']?.errors?.['required'] && viviendaForm.controls['propietarioVivienda'].touched">
+      Debes seleccionar una opción.
+    </span>
+  </div>
+
+  <!-- ¿Alguien en casa es menor o dependiente? -->
+  <div class="form-group sino">
+    <label for="menor o dependiente" class="pregunta">¿Alguien en casa es menor o dependiente?</label>
+    <div class="radio-group">
+      <label for="menoresDependientes-si">
+        <input class="radio-sino" type="radio" id="menoresDependientes-si" formControlName="menoresDependientes" value="si" required />
+        <span>Sí</span>
+      </label>
+      <label for="menoresDependientes-no">
+        <input class="radio-sino" type="radio" id="menoresDependientes-no" formControlName="menoresDependientes" value="no" required />
+        <span>No</span>
+      </label>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['menoresDependientes']?.errors?.['required'] && viviendaForm.controls['menoresDependientes'].touched">
+      Debes seleccionar una opción.
+    </span>
+  </div>
+
+  <!-- ¿Alguien en casa tiene alergias? -->
+  <div class="form-group sino">
+    <label for="alergias" class="pregunta">¿Alguien en casa tiene alergias?</label>
+    <div class="radio-group">
+      <label for="alergias-si">
+        <input id="alergias-si" class="radio-sino" type="radio" formControlName="alergias" value="si" required />
+        <span>Sí</span>
+      </label>
+      <label for="alergias-no">
+        <input id="alergias-no" class="radio-sino" type="radio" formControlName="alergias" value="no" required />
+        <span>No</span>
+      </label>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['alergias']?.errors?.['required'] && viviendaForm.controls['alergias'].touched">
+      Debes seleccionar una opción.
+    </span>
+  </div>
+
+  <!-- ¿Para quién es el animal? -->
+  <div class="form-group">
+    <label for="motivo adopcion" class="pregunta">¿Para quién es el animal que vas a adoptar?</label>
+    <div class="radio-group">
+      <label for="solicitante">
+        <input id="solicitante" type="radio" formControlName="destinatario" value="Solicitante" required />
+        <div class="custom-radio">
+          <span>🙋‍♂️</span>
+          <p>Para mí</p>
+        </div>
+      </label>
+      <label for="otroAdulto">
+        <input id="otroAdulto" type="radio" formControlName="destinatario" value="Otro adulto" required />
+        <div class="custom-radio">
+          <span>💁‍♀️</span>
+          <p>Para otro (adulto)</p>
+        </div>
+      </label>
+      <label for="otroMenor">
+        <input id="otroMenor" type="radio" formControlName="destinatario" value="Otro menor" required />
+        <div class="custom-radio">
+          <span>👧</span>
+          <p>Para otro (menor)</p>
+        </div>
+      </label>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['destinatario']?.errors?.['required'] && viviendaForm.controls['destinatario'].touched">
+      Debes seleccionar una opción.
+    </span>
+  </div>
+
+  <!-- ¿Cuántas personas viven en el hogar? -->
+  <div class="form-group">
+    <label class="pregunta" for="personasHogar">¿Cuántas personas viven en total en el hogar?</label>
+    <div class="number-picker">
+      <button type="button" class="btn decrement" (click)="setPersonasHogar(-1)">-</button>
+      <div class="number">{{viviendaForm.get('personasHogar')?.value}}</div>
+      <button type="button" class="btn increment" (click)="setPersonasHogar(+1)">+</button>
+    </div>
+    <span class="error" *ngIf="viviendaForm.controls['personasHogar']?.errors?.['required'] && viviendaForm.controls['personasHogar'].touched">
+      Este campo es obligatorio.
+    </span>
+    <span class="error" *ngIf="viviendaForm.controls['personasHogar']?.errors?.['min'] && viviendaForm.controls['personasHogar'].touched">
+      Debe haber al menos una persona en el hogar.
+    </span>
+  </div>
+
+</div>
